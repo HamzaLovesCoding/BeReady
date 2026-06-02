@@ -1,0 +1,283 @@
+[
+  {
+    "slug": "go-bag",
+    "name": "Go-Bag",
+    "icon": "Backpack",
+    "items": [
+      {
+        "id": "go-1",
+        "title": "Waterproof backpack or duffel bag",
+        "description": "A 30–50 liter bag big enough for 3-day supplies for your household. Waterproof lining protects contents if caught in rain.",
+        "recommended": true
+      },
+      {
+        "id": "go-2",
+        "title": "Portable water (1 liter minimum)",
+        "description": "Keep a sealed 1-liter bottle in your bag at all times. Replace the seal every 6 months.",
+        "recommended": true
+      },
+      {
+        "id": "go-3",
+        "title": "Energy bars or non-perishable snacks",
+        "description": "At least 1,200 calories per person. Choose items with a 2+ year shelf life and rotate annually.",
+        "recommended": true
+      },
+      {
+        "id": "go-4",
+        "title": "Emergency mylar blanket",
+        "description": "Reflects up to 90% of body heat. Weighs under 2 oz and folds to the size of a deck of cards.",
+        "recommended": true
+      },
+      {
+        "id": "go-5",
+        "title": "LED headlamp with extra batteries",
+        "description": "Prefer a headlamp over a flashlight to keep hands free. Replace batteries yearly and store spares in the bag.",
+        "recommended": true
+      },
+      {
+        "id": "go-6",
+        "title": "Basic first aid kit",
+        "description": "Bandages, antiseptic wipes, gauze, medical tape, and any personal prescription medications for 3 days.",
+        "recommended": true
+      },
+      {
+        "id": "go-7",
+        "title": "Multi-tool or folding knife",
+        "description": "Useful for cutting seatbelts, opening packages, and basic field repairs. Keep it accessible in an outer pocket.",
+        "recommended": false
+      },
+      {
+        "id": "go-8",
+        "title": "Whistle for signaling",
+        "description": "A metal pealess whistle carries farther than your voice and works when wet. Attach one to each bag strap.",
+        "recommended": true
+      },
+      {
+        "id": "go-9",
+        "title": "Local cash in small bills",
+        "description": "ATMs and card terminals fail during disasters. Keep at least $100 in small bills — fives and tens are most useful.",
+        "recommended": true
+      },
+      {
+        "id": "go-10",
+        "title": "Extra set of house and car keys",
+        "description": "Store a full set of copies in a sealed bag inside your go-bag so you're never locked out during an evacuation.",
+        "recommended": false
+      }
+    ]
+  },
+  {
+    "slug": "water-food",
+    "name": "Water & Food",
+    "icon": "Droplets",
+    "items": [
+      {
+        "id": "wf-1",
+        "title": "1 gallon of water per person per day (3-day supply)",
+        "description": "The CDC recommends 1 gallon per person per day for drinking and sanitation. Store in food-safe, BPA-free containers away from heat and sunlight.",
+        "recommended": true
+      },
+      {
+        "id": "wf-2",
+        "title": "Water purification tablets or portable filter",
+        "description": "Iodine or chlorine tablets, or a LifeStraw-style filter, purify water from unknown sources. Critical if tap water becomes contaminated.",
+        "recommended": true
+      },
+      {
+        "id": "wf-3",
+        "title": "Collapsible water containers",
+        "description": "Empty containers to fill at a safe source after evacuation. 5–10 liter collapsible jugs store flat when not in use.",
+        "recommended": true
+      },
+      {
+        "id": "wf-4",
+        "title": "3-day supply of non-perishable food",
+        "description": "Canned goods, freeze-dried meals, or military-style rations. Rotate your stock every year; check expiration dates quarterly.",
+        "recommended": true
+      },
+      {
+        "id": "wf-5",
+        "title": "Manual can opener",
+        "description": "A P-38 folding opener or standard swing-arm opener. Do not rely on electric openers during a power outage.",
+        "recommended": true
+      },
+      {
+        "id": "wf-6",
+        "title": "Portable camp stove and fuel canisters",
+        "description": "A propane or butane single-burner stove lets you heat food and boil water for purification. Store extra canisters in a ventilated space.",
+        "recommended": false
+      },
+      {
+        "id": "wf-7",
+        "title": "Baby formula or special dietary items",
+        "description": "Stock enough for the most vulnerable members of your household — infants, elderly, or those with dietary restrictions. Check expiration dates quarterly.",
+        "recommended": false
+      },
+      {
+        "id": "wf-8",
+        "title": "Pet food and water bowl",
+        "description": "A 3-day supply of your pet's food in a sealed, waterproof container. Don't forget collapsible food and water bowls.",
+        "recommended": false
+      }
+    ]
+  },
+  {
+    "slug": "documents",
+    "name": "Documents",
+    "icon": "FolderOpen",
+    "items": [
+      {
+        "id": "doc-1",
+        "title": "Copies of government-issued photo IDs",
+        "description": "Driver's license, state ID, or military ID for every household member. Store photocopies in a waterproof, sealed bag.",
+        "recommended": true
+      },
+      {
+        "id": "doc-2",
+        "title": "Passports and birth certificates",
+        "description": "Originals are hard to replace and needed to prove identity for assistance programs. Keep in a waterproof, fireproof container at home; carry copies.",
+        "recommended": true
+      },
+      {
+        "id": "doc-3",
+        "title": "Insurance policies (home, health, auto, life)",
+        "description": "Policy numbers, insurer contact info, and coverage details for each policy. Photograph both sides of each insurance card.",
+        "recommended": true
+      },
+      {
+        "id": "doc-4",
+        "title": "Bank and financial account information",
+        "description": "Account numbers, institution names, and a record of recent balances. Store securely — consider encrypting copies in the app vault.",
+        "recommended": true
+      },
+      {
+        "id": "doc-5",
+        "title": "Medical records and prescription list",
+        "description": "Diagnoses, medications (name, dose, frequency), allergies, blood type, and doctor contact info for each household member.",
+        "recommended": true
+      },
+      {
+        "id": "doc-6",
+        "title": "Property deed or lease agreement",
+        "description": "Proof of ownership or tenancy can be critical for FEMA and local emergency assistance programs after a disaster.",
+        "recommended": false
+      },
+      {
+        "id": "doc-7",
+        "title": "Social Security cards (copies only)",
+        "description": "Store photocopies in your go-bag. Keep originals in a fireproof home safe — never carry originals unless required.",
+        "recommended": true
+      },
+      {
+        "id": "doc-8",
+        "title": "Emergency contact list on paper",
+        "description": "Names, addresses, and phone numbers for out-of-area contacts, doctors, neighbors, and local emergency services. Paper doesn't need a battery.",
+        "recommended": true
+      }
+    ]
+  },
+  {
+    "slug": "communication-plan",
+    "name": "Communication Plan",
+    "icon": "Radio",
+    "items": [
+      {
+        "id": "cp-1",
+        "title": "Designate one out-of-state contact everyone knows",
+        "description": "Long-distance calls often go through when local lines are jammed. Choose one person all household members call to check in with.",
+        "recommended": true
+      },
+      {
+        "id": "cp-2",
+        "title": "Agree on two family meeting points",
+        "description": "One close to home (e.g., the front yard tree) and one farther away (e.g., a library 1 mile out) in case you can't return home.",
+        "recommended": true
+      },
+      {
+        "id": "cp-3",
+        "title": "NOAA weather radio (battery or hand-crank)",
+        "description": "Receives official emergency alerts — including shelter-in-place and evacuation orders — even when cell towers are down.",
+        "recommended": true
+      },
+      {
+        "id": "cp-4",
+        "title": "Portable battery pack (20,000 mAh+)",
+        "description": "Enough capacity to charge a smartphone 4–5 times. Recharge it monthly; store with a USB-C and Lightning cable.",
+        "recommended": true
+      },
+      {
+        "id": "cp-5",
+        "title": "Written list of critical phone numbers",
+        "description": "Memorizing is ideal; a paper backup is essential. Include family, doctors, insurance agents, and local emergency services.",
+        "recommended": true
+      },
+      {
+        "id": "cp-6",
+        "title": "Register for your local emergency alert system",
+        "description": "Most counties have an opt-in text or call system (e.g., Nixle, AlertMedia). Register every phone in your household.",
+        "recommended": true
+      },
+      {
+        "id": "cp-7",
+        "title": "Practice an SMS-only protocol",
+        "description": "Voice calls fail before texts during network congestion. Agree with your household to use text-only check-ins until everyone is confirmed safe.",
+        "recommended": false
+      }
+    ]
+  },
+  {
+    "slug": "home-safety",
+    "name": "Home Safety",
+    "icon": "Home",
+    "items": [
+      {
+        "id": "hs-1",
+        "title": "Smoke detectors tested within last 6 months",
+        "description": "Test every detector monthly by pressing the test button. Replace batteries annually; replace the unit itself every 10 years.",
+        "recommended": true
+      },
+      {
+        "id": "hs-2",
+        "title": "Carbon monoxide detector installed",
+        "description": "Required by law in many states. CO is colorless and odorless — you won't detect a leak without a dedicated detector. Place one near sleeping areas.",
+        "recommended": true
+      },
+      {
+        "id": "hs-3",
+        "title": "Fire extinguisher (Class ABC, serviced within 1 year)",
+        "description": "Keep one on each floor and in the kitchen. Know how to use it: Pull, Aim, Squeeze, Sweep (PASS technique).",
+        "recommended": true
+      },
+      {
+        "id": "hs-4",
+        "title": "Know how to shut off the gas valve",
+        "description": "Locate the main shutoff and keep an appropriate wrench zip-tied nearby. Gas leaks after earthquakes cause most post-quake fires.",
+        "recommended": true
+      },
+      {
+        "id": "hs-5",
+        "title": "Know how to shut off the water main",
+        "description": "A burst pipe can flood a home in minutes. Locate the shutoff valve and a shutoff tool before you need them.",
+        "recommended": true
+      },
+      {
+        "id": "hs-6",
+        "title": "Large furniture and appliances secured to walls",
+        "description": "Bookshelves, water heaters, and refrigerators can topple in an earthquake and block exits. Use furniture anchoring straps and L-brackets.",
+        "recommended": true
+      },
+      {
+        "id": "hs-7",
+        "title": "Two exit routes identified from every room",
+        "description": "Walk each route with every household member. Practice the drill in the dark at least once a year.",
+        "recommended": true
+      },
+      {
+        "id": "hs-8",
+        "title": "Hazardous materials stored safely",
+        "description": "Flammable liquids (paint, gasoline, propane) stored in a ventilated, locked space away from heat sources and living areas.",
+        "recommended": false
+      }
+    ]
+  }
+]

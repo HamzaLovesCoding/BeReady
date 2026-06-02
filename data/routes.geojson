@@ -1,0 +1,66 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Route A: North via US-101",
+        "destination": "Petaluma Community Center",
+        "type": "primary",
+        "description": "Primary northbound evacuation. Avoids Bay flooding and southbound SF traffic.",
+        "demo": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-122.5697, 38.1074],
+          [-122.5641, 38.1283],
+          [-122.5803, 38.1521],
+          [-122.6010, 38.1842],
+          [-122.6285, 38.2126],
+          [-122.6367, 38.2324]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Route B: East via CA-37",
+        "destination": "Vallejo Inland Staging",
+        "type": "primary",
+        "description": "Eastbound evacuation toward I-80 corridor. Use if northern routes are blocked.",
+        "demo": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-122.5697, 38.1074],
+          [-122.5170, 38.1156],
+          [-122.4528, 38.1190],
+          [-122.3700, 38.1188],
+          [-122.2920, 38.1115],
+          [-122.2566, 38.1041]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Route C: South via US-101 (alternate)",
+        "destination": "San Rafael Civic Center",
+        "type": "alternate",
+        "description": "Use only if north and east routes are inaccessible. Heavy traffic risk.",
+        "demo": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-122.5697, 38.1074],
+          [-122.5614, 38.0723],
+          [-122.5418, 38.0388],
+          [-122.5286, 38.0093]
+        ]
+      }
+    }
+  ]
+}
