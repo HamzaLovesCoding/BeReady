@@ -34,6 +34,35 @@ export type VaultKeyRecord = {
   wrapIv: Uint8Array<ArrayBuffer>; // IV used to wrap the master key
   salt: Uint8Array<ArrayBuffer>;   // PBKDF2 salt for the passphrase KEK
   credentialId: ArrayBuffer | null;
+
+  // Legacy access: a SECOND wrapping of the same master key, derived from a
+  // 24-char recovery code. Null/absent until the owner sets up legacy access.
+  // These are non-indexed, so no Dexie schema bump is needed to add them.
+  recoveryWrappedKey?: ArrayBuffer | null;
+  recoverySalt?: Uint8Array<ArrayBuffer> | null;
+  recoveryIv?: Uint8Array<ArrayBuffer> | null;
+  recoverySetUpAt?: number | null; // unix ms when the current recovery code was created
+};
+
+/** Decrypted shape of the owner's estate / legal contact. All fields optional. */
+export type LegacyInfo = {
+  contactName?: string;   // lawyer / executor name
+  firm?: string;          // law firm or organization
+  phone?: string;
+  email?: string;
+  notes?: string;         // free text: account locations, instructions, "other stuff"
+};
+
+/**
+ * Singleton record holding the owner's estate-contact info, shown to whoever
+ * recovers the vault with the recovery code. Encrypted with the master key — the
+ * same way documents are — so it never sits in plaintext at rest.
+ */
+export type LegacyInfoRecord = {
+  id: string;                      // always "primary"
+  encryptedBlob: ArrayBuffer;      // AES-GCM ciphertext of the JSON-encoded LegacyInfo
+  iv: Uint8Array<ArrayBuffer>;
+  updatedAt: string;
 };
 
 export type AlertsCache = {
@@ -76,6 +105,7 @@ class BeReadyDb extends Dexie {
   checklistProgress!: EntityTable<ChecklistProgress, "id">;
   vaultMeta!: EntityTable<VaultMeta, "id">;
   vaultKey!: EntityTable<VaultKeyRecord, "id">;
+  legacyInfo!: EntityTable<LegacyInfoRecord, "id">;
   alertsCache!: EntityTable<AlertsCache, "id">;
   sosContacts!: EntityTable<SosContact, "id">;
   appState!: EntityTable<AppStateRecord, "key">;
@@ -99,6 +129,11 @@ class BeReadyDb extends Dexie {
     this.version(3).stores({
       appState: "key",
     });
+
+    // v4 adds the encrypted estate-contact store for legacy access.
+    this.version(4).stores({
+      legacyInfo: "id",
+    });
   }
 }
 
@@ -116,6 +151,53 @@ export async function getVaultKeyRecord(): Promise<VaultKeyRecord | undefined> {
 
 export async function saveVaultKeyRecord(record: VaultKeyRecord): Promise<void> {
   await db.vaultKey.put(record);
+}
+
+// ── Legacy / recovery wrapping helpers ─────────────────────────────────────────
+
+/** Persist the recovery-code wrapping onto the singleton vault record. */
+export async function saveRecoveryWrap(input: {
+  recoveryWrappedKey: ArrayBuffer;
+  recoverySalt: Uint8Array<ArrayBuffer>;
+  recoveryIv: Uint8Array<ArrayBuffer>;
+  recoverySetUpAt: number;
+}): Promise<void> {
+  await db.vaultKey.update("primary", input);
+}
+
+/** Drop the recovery wrapping so no one can recover the vault with the old code. */
+export async function clearRecoveryWrap(): Promise<void> {
+  await db.vaultKey.update("primary", {
+    recoveryWrappedKey: null,
+    recoverySalt: null,
+    recoveryIv: null,
+    recoverySetUpAt: null,
+  });
+}
+
+export async function getRecoveryStatus(): Promise<{
+  isSetUp: boolean;
+  setUpAt: number | null;
+}> {
+  const record = await getVaultKeyRecord();
+  return {
+    isSetUp: !!record?.recoveryWrappedKey,
+    setUpAt: record?.recoverySetUpAt ?? null,
+  };
+}
+
+// ── Legacy estate-contact helpers ──────────────────────────────────────────────
+
+export async function getLegacyInfoRecord(): Promise<LegacyInfoRecord | undefined> {
+  return db.legacyInfo.get("primary");
+}
+
+export async function saveLegacyInfoRecord(record: LegacyInfoRecord): Promise<void> {
+  await db.legacyInfo.put(record);
+}
+
+export async function deleteLegacyInfoRecord(): Promise<void> {
+  await db.legacyInfo.delete("primary");
 }
 
 // ── Vault document helpers ────────────────────────────────────────────────────

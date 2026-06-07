@@ -25,6 +25,8 @@ import {
 import { placeIcon, userIcon } from "@/components/features/map-icons";
 import { MapLegend } from "@/components/features/map-legend";
 import { MapPlaceDrawer } from "@/components/features/map-place-drawer";
+import { useT } from "@/lib/i18n";
+import { useLocale } from "@/stores/locale";
 import routesData from "@/data/routes.geojson";
 import placesData from "@/data/places.geojson";
 
@@ -39,12 +41,9 @@ const routeStyle = (feature?: GeoJSON.Feature): L.PathOptions =>
     ? { color: "#f59e0b", weight: 4, dashArray: "8,8", opacity: 0.95 }
     : { color: "#dc2626", weight: 5, opacity: 0.95 };
 
-const onEachRoute = (feature: GeoJSON.Feature, layer: L.Layer) => {
-  const p = feature.properties ?? {};
-  layer.bindTooltip(`${p.name ?? "Route"} · Demo route`, { sticky: true });
-};
-
 export function MapView() {
+  const t = useT();
+  const locale = useLocale();
   const loc = useLocation();
   const mapRef = useRef<L.Map | null>(null);
   const places = useMemo(() => parsePlaces(placesData), []);
@@ -59,6 +58,17 @@ export function MapView() {
   const recenter = useCallback(() => {
     mapRef.current?.flyTo([loc.lat, loc.lng], DEMO_REGION.defaultZoom, { duration: 0.75 });
   }, [loc.lat, loc.lng]);
+
+  // Tooltip text depends on locale; the GeoJSON layer is re-keyed by locale so this rebinds.
+  const onEachRoute = useCallback(
+    (feature: GeoJSON.Feature, layer: L.Layer) => {
+      const p = feature.properties ?? {};
+      layer.bindTooltip(`${p.name ?? t("map.routeFallback")} · ${t("map.demoRoute")}`, {
+        sticky: true,
+      });
+    },
+    [t]
+  );
 
   // Track connectivity for the offline banner.
   useEffect(() => {
@@ -93,9 +103,9 @@ export function MapView() {
   return (
     <div className="flex h-[calc(100dvh-5rem)] flex-col">
       <header className="shrink-0 border-b border-zinc-800 bg-zinc-950 px-4 py-3">
-        <h1 className="text-lg font-bold text-zinc-50">Hazard Map</h1>
+        <h1 className="text-lg font-bold text-zinc-50">{t("map.title")}</h1>
         <p className="mt-0.5 text-xs text-zinc-400">
-          Shelters · Hospitals · Pharmacies · Fire · Police · Fuel · Routes
+          {t("map.subtitle")}
         </p>
       </header>
 
@@ -118,7 +128,7 @@ export function MapView() {
           />
 
           {showRoutes && (
-            <GeoJSON data={routesData} style={routeStyle} onEachFeature={onEachRoute} />
+            <GeoJSON key={locale} data={routesData} style={routeStyle} onEachFeature={onEachRoute} />
           )}
 
           {places.map((p) => (
@@ -136,14 +146,14 @@ export function MapView() {
 
         <MapLegend />
 
-        {/* Top-right controls */}
-        <div className="absolute right-3 top-3 z-[1000] flex flex-col gap-2">
-          <ControlButton onClick={recenter} label="Recenter on my location">
+        {/* Top-right controls — offset below the global language pill */}
+        <div className="absolute right-3 top-16 z-[1000] flex flex-col gap-2">
+          <ControlButton onClick={recenter} label={t("map.ariaRecenter")}>
             <Crosshair className="h-5 w-5" aria-hidden />
           </ControlButton>
           <ControlButton
             onClick={() => setShowRoutes((s) => !s)}
-            label={showRoutes ? "Hide evacuation routes" : "Show evacuation routes"}
+            label={showRoutes ? t("map.ariaHideRoutes") : t("map.ariaShowRoutes")}
             active={showRoutes}
           >
             <Route className="h-5 w-5" aria-hidden />
@@ -154,16 +164,16 @@ export function MapView() {
         <div className="pointer-events-none absolute inset-x-0 top-3 z-[1000] flex flex-col items-center gap-2 px-16">
           {prewarm && (
             <div className="rounded-full border border-zinc-700 bg-zinc-950/90 px-3 py-1.5 text-xs font-medium text-zinc-200 shadow-lg backdrop-blur">
-              Caching map for offline… {prewarmPct}%
+              {t("map.caching", { pct: prewarmPct })}
             </div>
           )}
           {outsideRegion && showRegionNotice && (
             <div className="pointer-events-auto flex items-center gap-2 rounded-xl border border-amber-700/60 bg-amber-950/90 px-3 py-2 text-xs text-amber-100 shadow-lg backdrop-blur">
-              <span>Tiles for this location aren’t pre-cached. Connect to internet to load.</span>
+              <span>{t("map.outOfRegion")}</span>
               <button
                 type="button"
                 onClick={() => setShowRegionNotice(false)}
-                aria-label="Dismiss notice"
+                aria-label={t("map.ariaDismissNotice")}
                 className="shrink-0 rounded-full p-0.5 text-amber-300 hover:text-amber-50"
               >
                 <X className="h-4 w-4" />
@@ -176,7 +186,7 @@ export function MapView() {
         {!online && (
           <div className="absolute inset-x-0 bottom-0 z-[1000] flex items-center justify-center gap-2 bg-zinc-950/90 px-4 py-2 text-xs font-medium text-zinc-200 backdrop-blur">
             <WifiOff className="h-4 w-4 text-amber-400" aria-hidden />
-            Offline — showing cached tiles and data
+            {t("map.offlineBanner")}
           </div>
         )}
       </div>

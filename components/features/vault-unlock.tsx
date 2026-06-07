@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Fingerprint, KeyRound, Lock, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useVaultStore } from "@/stores/vault";
 import { isPasskeySupported } from "@/lib/crypto";
+import { useT } from "@/lib/i18n";
 
 /**
  * Gate rendered until the master key is in memory. Handles first-launch setup and
@@ -12,6 +14,7 @@ import { isPasskeySupported } from "@/lib/crypto";
  * adds a biometric gate. Users without biometrics are never dead-ended.
  */
 export function VaultUnlock() {
+  const t = useT();
   const { exists, busy, error, checkExists, setup, unlock } = useVaultStore();
   const [passphrase, setPassphrase] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -26,7 +29,7 @@ export function VaultUnlock() {
   if (exists === null) {
     return (
       <Centered>
-        <p className="text-zinc-400">Checking vault…</p>
+        <p className="text-zinc-400">{t("vault.checking")}</p>
       </Centered>
     );
   }
@@ -37,17 +40,17 @@ export function VaultUnlock() {
     setLocalError(null);
     if (isSetup) {
       if (passphrase.length < 8) {
-        setLocalError("Use at least 8 characters.");
+        setLocalError("vault.errMinChars");
         return;
       }
       if (passphrase !== confirm) {
-        setLocalError("Passphrases do not match.");
+        setLocalError("vault.errNoMatch");
         return;
       }
       await setup(passphrase, passkeyOk && enrollPasskey);
     } else {
       if (!passphrase) {
-        setLocalError("Enter your passphrase.");
+        setLocalError("vault.errEnterPass");
         return;
       }
       await unlock(passphrase);
@@ -64,25 +67,23 @@ export function VaultUnlock() {
             <Lock className="h-7 w-7 text-amber-400" aria-hidden />
           </div>
           <h1 className="text-2xl font-bold text-zinc-50">
-            {isSetup ? "Secure your vault" : "Vault locked"}
+            {isSetup ? t("vault.secureTitle") : t("vault.lockedTitle")}
           </h1>
           <p className="text-base text-zinc-400">
-            {isSetup
-              ? "Documents are encrypted on this device and never leave it."
-              : "Enter your passphrase to decrypt your documents."}
+            {isSetup ? t("vault.setupSubtitle") : t("vault.unlockSubtitle")}
           </p>
         </div>
 
         <div className="space-y-3">
           <Field
-            label="Passphrase"
+            label={t("vault.passphrase")}
             value={passphrase}
             onChange={setPassphrase}
             onEnter={isSetup ? undefined : handleSubmit}
           />
           {isSetup && (
             <Field
-              label="Confirm passphrase"
+              label={t("vault.confirmPassphrase")}
               value={confirm}
               onChange={setConfirm}
               onEnter={handleSubmit}
@@ -99,7 +100,7 @@ export function VaultUnlock() {
               />
               <span className="flex items-center gap-2 text-sm text-zinc-300">
                 <Fingerprint className="h-4 w-4 text-zinc-400" aria-hidden />
-                Require Face ID / fingerprint to unlock
+                {t("vault.requireBiometric")}
               </span>
             </label>
           )}
@@ -108,26 +109,34 @@ export function VaultUnlock() {
             <KeyRound className="h-5 w-5" aria-hidden />
             {busy
               ? isSetup
-                ? "Creating…"
-                : "Unlocking…"
+                ? t("vault.creating")
+                : t("vault.unlocking")
               : isSetup
-                ? "Create vault"
-                : "Unlock"}
+                ? t("vault.createVault")
+                : t("vault.unlock")}
           </Button>
 
           {isSetup && (
             <p className="flex items-start gap-2 text-xs text-amber-500">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-              There is no recovery. If you forget this passphrase, your documents
-              cannot be decrypted.
+              {t("vault.noRecoveryWarning")}
             </p>
           )}
         </div>
 
         {(localError || error) && (
           <p role="alert" className="text-center text-sm text-red-400">
-            {localError ?? error}
+            {t(localError ?? error ?? "")}
           </p>
+        )}
+
+        {!isSetup && (
+          <Link
+            href="/vault/recover"
+            className="mt-6 block text-center text-sm text-zinc-400 hover:text-zinc-200"
+          >
+            {t("vault.haveRecoveryCode")}
+          </Link>
         )}
       </div>
     </Centered>

@@ -5,6 +5,7 @@ import "./globals.css";
 
 import { BottomNav } from "@/components/features/BottomNav";
 import { SOSButton } from "@/components/features/SOSButton";
+import { LocaleToggle } from "@/components/features/locale-toggle";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -50,6 +51,7 @@ export default function RootLayout({
         {/* Content area — pages own their padding; nav/FAB float above. */}
         <main>{children}</main>
 
+        <LocaleToggle />
         <BottomNav />
         <SOSButton />
       </body>

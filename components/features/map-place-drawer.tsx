@@ -18,6 +18,8 @@ import {
   haversineMeters,
   type Place,
 } from "@/lib/map";
+import { useT } from "@/lib/i18n";
+import { useLocale } from "@/stores/locale";
 
 type Props = {
   place: Place | null;
@@ -42,10 +44,12 @@ export function MapPlaceDrawer({ place, userLoc, onClose }: Props) {
 }
 
 function PlaceBody({ place, userLoc }: { place: Place; userLoc: Props["userLoc"] }) {
+  const t = useT();
+  const locale = useLocale();
   const meta = CATEGORY_META[place.category];
   const distance = useMemo(
-    () => formatDistance(haversineMeters(userLoc, place)),
-    [userLoc, place]
+    () => formatDistance(haversineMeters(userLoc, place), locale),
+    [userLoc, place, locale]
   );
   const tel = place.phone ? `tel:${place.phone.replace(/[^\d+]/g, "")}` : null;
   const mapsUri = buildMapsUri(place.lat, place.lng, place.name);
@@ -58,7 +62,7 @@ function PlaceBody({ place, userLoc }: { place: Place; userLoc: Props["userLoc"]
             className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold text-zinc-950"
             style={{ backgroundColor: meta.color }}
           >
-            {meta.label}
+            {t(`map.cat.${place.category}`)}
           </span>
           <span className="text-xs font-medium text-zinc-400">{distance}</span>
         </div>
@@ -69,7 +73,7 @@ function PlaceBody({ place, userLoc }: { place: Place; userLoc: Props["userLoc"]
             {place.address}
           </DrawerDescription>
         ) : (
-          <DrawerDescription>Emergency location</DrawerDescription>
+          <DrawerDescription>{t("map.emergencyLocation")}</DrawerDescription>
         )}
       </DrawerHeader>
 
@@ -78,14 +82,14 @@ function PlaceBody({ place, userLoc }: { place: Place; userLoc: Props["userLoc"]
           <Button asChild variant="safe" className="w-full">
             <a href={tel}>
               <Phone className="h-5 w-5" aria-hidden />
-              Call {formatPhone(place.phone!)}
+              {t("map.call", { phone: formatPhone(place.phone!) })}
             </a>
           </Button>
         )}
         <Button asChild variant="outline" className="w-full">
           <a href={mapsUri} target="_blank" rel="noopener noreferrer">
             <Navigation className="h-5 w-5" aria-hidden />
-            Open in Maps
+            {t("map.openInMaps")}
           </a>
         </Button>
       </div>

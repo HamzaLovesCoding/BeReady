@@ -15,6 +15,7 @@ import {
 } from "@/lib/db";
 import { log } from "@/lib/log";
 import { PageTransition } from "@/components/features/page-transition";
+import { useT } from "@/lib/i18n";
 
 function isValidPhone(phone: string): boolean {
   const digits = phone.replace(/\D/g, "");
@@ -22,6 +23,7 @@ function isValidPhone(phone: string): boolean {
 }
 
 export function ContactsManager() {
+  const t = useT();
   const [contacts, setContacts] = useState<SosContact[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<SosContact | "new" | null>(null);
@@ -62,22 +64,21 @@ export function ContactsManager() {
         className="inline-flex items-center gap-1 text-sm text-zinc-400 transition-colors hover:text-zinc-200"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden />
-        Back to SOS
+        {t("contacts.backToSos")}
       </Link>
 
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-4xl font-bold tracking-tight text-zinc-50">Emergency Contacts</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-zinc-50">{t("contacts.title")}</h1>
           <p className="mt-2 text-sm text-zinc-500">
-            Texted your location when you activate SOS · {contacts.length}/
-            {SOS_MAX_CONTACTS}
+            {t("contacts.subtitle", { count: contacts.length, max: SOS_MAX_CONTACTS })}
           </p>
         </div>
         <button
           onClick={() => setEditing("new")}
           disabled={atCapacity || editing === "new"}
           className="rounded-full bg-red-600 p-2.5 text-white transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 disabled:pointer-events-none disabled:opacity-40"
-          aria-label="Add emergency contact"
+          aria-label={t("contacts.ariaAdd")}
         >
           <Plus className="h-5 w-5" aria-hidden />
         </button>
@@ -95,7 +96,7 @@ export function ContactsManager() {
       )}
 
       {loading ? (
-        <p className="py-8 text-center text-sm text-zinc-500">Loading…</p>
+        <p className="py-8 text-center text-sm text-zinc-500">{t("contacts.loading")}</p>
       ) : contacts.length === 0 && editing !== "new" ? (
         <EmptyState />
       ) : (
@@ -127,7 +128,7 @@ export function ContactsManager() {
 
       {atCapacity && (
         <p className="text-center text-xs text-zinc-500">
-          Maximum of {SOS_MAX_CONTACTS} contacts reached.
+          {t("contacts.max", { max: SOS_MAX_CONTACTS })}
         </p>
       )}
     </PageTransition>
@@ -143,6 +144,7 @@ function ContactRow({
   onEdit: () => void;
   onDelete: () => void;
 }) {
+  const t = useT();
   return (
     <li className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900 p-3">
       <div className="min-w-0 flex-1">
@@ -155,14 +157,14 @@ function ContactRow({
       <button
         onClick={onEdit}
         className="touch-target rounded-full p-2 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500"
-        aria-label={`Edit ${contact.name}`}
+        aria-label={t("contacts.ariaEdit", { name: contact.name })}
       >
         <Pencil className="h-4 w-4" aria-hidden />
       </button>
       <button
         onClick={onDelete}
         className="touch-target rounded-full p-2 text-red-400 hover:bg-red-950 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
-        aria-label={`Delete ${contact.name}`}
+        aria-label={t("contacts.ariaDelete", { name: contact.name })}
       >
         <Trash2 className="h-4 w-4" aria-hidden />
       </button>
@@ -179,6 +181,7 @@ function ContactForm({
   onSave: (input: { name: string; phone: string; relation?: string }) => Promise<void>;
   onCancel: () => void;
 }) {
+  const t = useT();
   const [name, setName] = useState(initial?.name ?? "");
   const [phone, setPhone] = useState(initial?.phone ?? "");
   const [relation, setRelation] = useState(initial?.relation ?? "");
@@ -188,28 +191,28 @@ function ContactForm({
   async function submit() {
     setError(null);
     if (!name.trim()) {
-      setError("Enter a name.");
+      setError(t("contacts.errName"));
       return;
     }
     if (!isValidPhone(phone)) {
-      setError("Enter a valid phone number (at least 7 digits).");
+      setError(t("contacts.errPhone"));
       return;
     }
     setSaving(true);
     try {
       await onSave({ name, phone, relation });
     } catch {
-      setError("Could not save. Please try again.");
+      setError(t("contacts.errSave"));
       setSaving(false);
     }
   }
 
   return (
     <div className="space-y-3 rounded-xl border border-zinc-700 bg-zinc-900 p-4">
-      <Field label="Name" value={name} onChange={setName} autoFocus />
-      <Field label="Phone" value={phone} onChange={setPhone} type="tel" />
+      <Field label={t("contacts.name")} value={name} onChange={setName} autoFocus />
+      <Field label={t("contacts.phone")} value={phone} onChange={setPhone} type="tel" />
       <Field
-        label="Relationship (optional)"
+        label={t("contacts.relation")}
         value={relation}
         onChange={setRelation}
       />
@@ -220,9 +223,9 @@ function ContactForm({
       )}
       <div className="flex gap-2">
         <Button onClick={submit} disabled={saving} className="flex-1" size="sm">
-          {saving ? "Saving…" : "Save contact"}
+          {saving ? t("contacts.saving") : t("contacts.save")}
         </Button>
-        <Button onClick={onCancel} variant="ghost" size="sm" aria-label="Cancel">
+        <Button onClick={onCancel} variant="ghost" size="sm" aria-label={t("contacts.ariaCancel")}>
           <X className="h-4 w-4" aria-hidden />
         </Button>
       </div>
@@ -258,12 +261,13 @@ function Field({
 }
 
 function EmptyState() {
+  const t = useT();
   return (
     <div className="flex flex-col items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900 py-12 text-zinc-600">
       <UserPlus className="h-10 w-10" aria-hidden />
-      <p className="text-sm">No contacts yet</p>
+      <p className="text-sm">{t("contacts.emptyTitle")}</p>
       <p className="px-4 text-center text-xs text-zinc-700">
-        Add at least one person who should be texted your location in an emergency.
+        {t("contacts.emptyBody")}
       </p>
     </div>
   );

@@ -6,6 +6,10 @@ import {
   VAULT_IV_LENGTH,
   VAULT_SALT_LENGTH,
   VAULT_PBKDF2_ITERATIONS,
+  VAULT_RECOVERY_ALPHABET,
+  VAULT_RECOVERY_CODE_LENGTH,
+  VAULT_RECOVERY_GROUP_SIZE,
+  VAULT_RECOVERY_PBKDF2_ITERATIONS,
 } from "./constants";
 import { log } from "./log";
 
@@ -30,7 +34,10 @@ export async function importKey(rawKey: ArrayBuffer): Promise<CryptoKey> {
     "raw",
     rawKey,
     { name: VAULT_KEY_ALGO, length: VAULT_KEY_LENGTH },
-    false, // non-extractable: the unwrapped master key stays in memory only
+    // Extractable so the in-memory master key can be re-wrapped for legacy access
+    // (a second wrapping under a recovery code). The raw bytes still never leave
+    // memory: they're only ever re-encrypted under a KEK before touching storage.
+    true,
     ["encrypt", "decrypt"]
   );
 }
@@ -183,5 +190,85 @@ export async function unwrapVaultKey(
   kek: CryptoKey
 ): Promise<CryptoKey> {
   const raw = await decrypt(kek, wrappedKey, iv);
-  return importKey(raw); // re-imported as a non-extractable in-memory key
+  return importKey(raw); // re-imported as an in-memory key
+}
+
+// ── Legacy Vault: recovery-code key-wrapping ───────────────────────────────────
+// A SECOND wrapping of the same master key, derived from a randomly generated
+// 24-char recovery code. Lets a trusted person unwrap the key without the owner's
+// passphrase or biometric. The recovery code itself is never stored — only the
+// wrapped master key, its salt, and its IV.
+
+/**
+ * 24 random chars from VAULT_RECOVERY_ALPHABET, formatted as 6 groups of 4
+ * separated by hyphens (e.g. "K3F9-A2L1-M8P3-Q7R2-T5V9-W1X8"). Uses
+ * crypto.getRandomValues — never Math.random.
+ */
+export function generateRecoveryCode(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(VAULT_RECOVERY_CODE_LENGTH));
+  let chars = "";
+  for (let i = 0; i < bytes.length; i++) {
+    chars += VAULT_RECOVERY_ALPHABET[bytes[i] % VAULT_RECOVERY_ALPHABET.length];
+  }
+  const groups = chars.match(new RegExp(`.{1,${VAULT_RECOVERY_GROUP_SIZE}}`, "g"));
+  return groups ? groups.join("-") : chars;
+}
+
+/** Canonical form for derivation: hyphens/whitespace stripped, uppercased. */
+export function normalizeRecoveryCode(code: string): string {
+  return code.replace(/[\s-]/g, "").toUpperCase();
+}
+
+/** PBKDF2-SHA256 KEK from a recovery code. 300k iterations, 256-bit AES-GCM key. */
+export async function deriveKekFromRecoveryCode(
+  code: string,
+  salt: Uint8Array<ArrayBuffer>
+): Promise<CryptoKey> {
+  const baseKey = await crypto.subtle.importKey(
+    "raw",
+    encodeText(normalizeRecoveryCode(code)),
+    "PBKDF2",
+    false,
+    ["deriveKey"]
+  );
+  return crypto.subtle.deriveKey(
+    {
+      name: "PBKDF2",
+      salt,
+      iterations: VAULT_RECOVERY_PBKDF2_ITERATIONS,
+      hash: "SHA-256",
+    },
+    baseKey,
+    { name: VAULT_KEY_ALGO, length: VAULT_KEY_LENGTH },
+    false,
+    ["encrypt", "decrypt"]
+  );
+}
+
+/** Encrypt the master key's raw bytes under a recovery-code-derived KEK. */
+export async function wrapMasterKeyWithRecoveryCode(
+  masterKey: CryptoKey,
+  code: string
+): Promise<{
+  wrappedKey: ArrayBuffer;
+  salt: Uint8Array<ArrayBuffer>;
+  iv: Uint8Array<ArrayBuffer>;
+}> {
+  const salt = randomSalt();
+  const kek = await deriveKekFromRecoveryCode(code, salt);
+  const raw = await exportKey(masterKey);
+  const { ciphertext, iv } = await encrypt(kek, raw);
+  return { wrappedKey: ciphertext, salt, iv };
+}
+
+/** Reverse of wrapMasterKeyWithRecoveryCode. Throws (OperationError) on a wrong code. */
+export async function unwrapMasterKeyWithRecoveryCode(
+  wrappedKey: ArrayBuffer,
+  salt: Uint8Array<ArrayBuffer>,
+  iv: Uint8Array<ArrayBuffer>,
+  code: string
+): Promise<CryptoKey> {
+  const kek = await deriveKekFromRecoveryCode(code, salt);
+  const raw = await decrypt(kek, wrappedKey, iv);
+  return importKey(raw);
 }

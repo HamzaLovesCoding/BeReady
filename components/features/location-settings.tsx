@@ -8,28 +8,49 @@ import { useLocation } from "@/hooks/useLocation";
 import { geocodeAddress, type GeocodeResult } from "@/lib/location";
 import { DEMO_PRESETS } from "@/config/region";
 import { PageTransition } from "@/components/features/page-transition";
+import { useT, type TFunc } from "@/lib/i18n";
+import { useLocale } from "@/stores/locale";
+
+/** Map a preset's English scenario string to a translation key. */
+const SCENARIO_KEY: Record<string, string> = {
+  "Default location": "preset.default",
+  "Wildfire (2018 Camp Fire)": "preset.wildfire",
+  "Hurricane (Katrina region)": "preset.hurricane",
+  "Flood (Harvey region)": "preset.flood",
+  Earthquake: "preset.earthquake",
+};
+
+/** Localize a preset display label (place names stay; only the "(home)" tag flips). */
+function presetLabel(label: string, t: TFunc): string {
+  return label.endsWith(" (home)")
+    ? label.replace(" (home)", t("preset.homeSuffix"))
+    : label;
+}
 
 function SourceBadge({ source }: { source: "auto" | "manual" | "fallback" }) {
+  const t = useT();
   if (source === "auto")
     return (
       <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-900/60 text-emerald-400">
-        GPS
+        {t("loc.badge.gps")}
       </span>
     );
   if (source === "manual")
     return (
       <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-900/60 text-amber-400">
-        Manual
+        {t("loc.badge.manual")}
       </span>
     );
   return (
     <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">
-      Demo fallback
+      {t("loc.badge.fallback")}
     </span>
   );
 }
 
 export function LocationSettings() {
+  const t = useT();
+  const locale = useLocale();
   const mode = useLocationStore((s) => s.mode);
   const autoLocation = useLocationStore((s) => s.autoLocation);
   const setMode = useLocationStore((s) => s.setMode);
@@ -53,11 +74,11 @@ export function LocationSettings() {
     try {
       await refreshAutoLocation();
     } catch {
-      setRefreshError("Could not get location. Check that location access is allowed.");
+      setRefreshError(t("loc.refreshError"));
     } finally {
       setRefreshing(false);
     }
-  }, [refreshAutoLocation]);
+  }, [refreshAutoLocation, t]);
 
   const handleSwitchToAuto = useCallback(() => {
     setMode("auto");
@@ -86,13 +107,13 @@ export function LocationSettings() {
         setResults(res);
         if (res.length === 0) setSearchError(null);
       } catch {
-        setSearchError("Search failed. Check your connection.");
+        setSearchError(t("loc.searchError"));
         setResults([]);
       } finally {
         setSearching(false);
       }
     }, 300);
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     return () => {
@@ -114,10 +135,10 @@ export function LocationSettings() {
       setManualLocation({
         lat: preset.coords[0],
         lng: preset.coords[1],
-        label: preset.label,
+        label: presetLabel(preset.label, t),
       });
     },
-    [setManualLocation]
+    [setManualLocation, t]
   );
 
   return (
@@ -127,20 +148,20 @@ export function LocationSettings() {
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 rounded text-sm text-zinc-400 transition-colors hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
-          aria-label="Back to home"
+          aria-label={t("loc.ariaBackHome")}
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
-          Home
+          {t("loc.home")}
         </Link>
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-zinc-50">Location</h1>
-        <p className="mt-2 text-sm text-zinc-500">Used for alerts, map, and SOS</p>
+        <h1 className="mt-4 text-4xl font-bold tracking-tight text-zinc-50">{t("loc.title")}</h1>
+        <p className="mt-2 text-sm text-zinc-500">{t("loc.subtitle")}</p>
       </div>
 
       {/* Current location card */}
       <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 space-y-2">
         <div className="flex items-center gap-2">
           <MapPin className="h-4 w-4 text-zinc-400 shrink-0" />
-          <span className="text-sm font-medium text-zinc-300">Current location</span>
+          <span className="text-sm font-medium text-zinc-300">{t("loc.current")}</span>
           <div className="ml-auto">
             <SourceBadge source={resolved.source} />
           </div>
@@ -150,14 +171,15 @@ export function LocationSettings() {
         </p>
         <p className="font-mono text-xs text-zinc-500 pl-6">
           {resolved.lat.toFixed(5)}°&nbsp;{resolved.lat >= 0 ? "N" : "S"},&nbsp;
-          {Math.abs(resolved.lng).toFixed(5)}°&nbsp;{resolved.lng >= 0 ? "E" : "W"}
+          {Math.abs(resolved.lng).toFixed(5)}°&nbsp;
+          {resolved.lng >= 0 ? "E" : locale === "es" ? "O" : "W"}
         </p>
       </div>
 
       {/* Mode toggle */}
       <div className="space-y-2">
         <p className="text-xs font-semibold text-zinc-400 uppercase tracking-wider px-1">
-          Location mode
+          {t("loc.mode")}
         </p>
         <div className="grid grid-cols-2 gap-2">
           <button
@@ -170,7 +192,7 @@ export function LocationSettings() {
             aria-pressed={mode === "auto"}
           >
             <Navigation className="inline h-4 w-4 mr-1.5 -mt-0.5" />
-            Auto (GPS)
+            {t("loc.auto")}
           </button>
           <button
             onClick={handleSwitchToManual}
@@ -182,7 +204,7 @@ export function LocationSettings() {
             aria-pressed={mode === "manual"}
           >
             <MapPin className="inline h-4 w-4 mr-1.5 -mt-0.5" />
-            Manual
+            {t("loc.manual")}
           </button>
         </div>
       </div>
@@ -191,9 +213,7 @@ export function LocationSettings() {
       {mode === "auto" && (
         <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 space-y-3">
           <p className="text-sm text-zinc-400">
-            {autoLocation
-              ? "Location obtained from GPS."
-              : "Waiting for GPS fix…"}
+            {autoLocation ? t("loc.gotFromGps") : t("loc.waitingGps")}
           </p>
           {refreshError && (
             <p className="text-sm text-red-400">{refreshError}</p>
@@ -208,7 +228,7 @@ export function LocationSettings() {
             ) : (
               <RefreshCw className="h-4 w-4" />
             )}
-            {refreshing ? "Acquiring…" : "Refresh location"}
+            {refreshing ? t("loc.acquiring") : t("loc.refresh")}
           </button>
         </div>
       )}
@@ -219,14 +239,14 @@ export function LocationSettings() {
           {/* Address search */}
           <div className="space-y-2">
             <p className="text-xs font-semibold text-zinc-400 uppercase tracking-wider px-1">
-              Search address
+              {t("loc.searchAddress")}
             </p>
             <div className="relative">
               <input
                 type="search"
                 value={query}
                 onChange={handleQueryChange}
-                placeholder="City, address, or zip code…"
+                placeholder={t("loc.searchPlaceholder")}
                 className="w-full h-12 bg-zinc-900 border border-zinc-700 rounded-xl px-4 pr-10 text-sm text-zinc-50 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
                 autoComplete="off"
                 autoCorrect="off"
@@ -257,14 +277,14 @@ export function LocationSettings() {
             )}
 
             {query.trim() && !searching && results.length === 0 && !searchError && (
-              <p className="text-sm text-zinc-500 px-1">No results found.</p>
+              <p className="text-sm text-zinc-500 px-1">{t("loc.noResults")}</p>
             )}
           </div>
 
           {/* Demo presets */}
           <div className="space-y-2">
             <p className="text-xs font-semibold text-zinc-400 uppercase tracking-wider px-1">
-              Quick presets
+              {t("loc.quickPresets")}
             </p>
             <ul className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden divide-y divide-zinc-800">
               {DEMO_PRESETS.map((preset) => (
@@ -274,10 +294,10 @@ export function LocationSettings() {
                     className="w-full text-left px-4 py-3 hover:bg-zinc-800 transition-colors focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-red-500 min-h-[44px]"
                   >
                     <span className="block text-sm font-medium text-zinc-100">
-                      {preset.label}
+                      {presetLabel(preset.label, t)}
                     </span>
                     <span className="block text-xs text-zinc-400 mt-0.5">
-                      {preset.scenario}
+                      {t(SCENARIO_KEY[preset.scenario] ?? preset.scenario)}
                     </span>
                   </button>
                 </li>
@@ -290,7 +310,7 @@ export function LocationSettings() {
             onClick={handleSwitchToAuto}
             className="text-sm text-zinc-400 underline underline-offset-2 hover:text-zinc-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded px-1"
           >
-            Switch back to Auto GPS
+            {t("loc.switchBackAuto")}
           </button>
         </div>
       )}

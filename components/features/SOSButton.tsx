@@ -3,16 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 export function SOSButton() {
   const pathname = usePathname();
+  const t = useT();
   // The FAB is a shortcut to SOS — redundant (and overlapping) on the SOS screen itself.
   if (pathname.startsWith("/sos")) return null;
 
   return (
     <Link
       href="/sos"
-      aria-label="Emergency SOS"
+      aria-label={t("sos.fabAria")}
       className={cn(
         "fixed bottom-24 right-5 z-50",
         "flex h-16 w-16 items-center justify-center rounded-full",

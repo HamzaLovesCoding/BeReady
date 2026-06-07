@@ -5,6 +5,7 @@ import { AlertTriangle, Loader2 } from "lucide-react";
 import type { VaultMeta } from "@/lib/db";
 import { decrypt } from "@/lib/crypto";
 import { log } from "@/lib/log";
+import { useT } from "@/lib/i18n";
 
 /**
  * Decrypts a document into an in-memory object URL and renders it. The plaintext is
@@ -21,6 +22,7 @@ export function VaultViewer({
   vaultKey: CryptoKey;
   onLongPress: () => void;
 }) {
+  const t = useT();
   const [url, setUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const pressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -67,7 +69,7 @@ export function VaultViewer({
     return (
       <Centered>
         <AlertTriangle className="h-8 w-8 text-amber-500" aria-hidden />
-        <p className="text-zinc-300">This document could not be decrypted.</p>
+        <p className="text-zinc-300">{t("vault.decryptFailed")}</p>
       </Centered>
     );
   }
@@ -76,7 +78,7 @@ export function VaultViewer({
     return (
       <Centered>
         <Loader2 className="h-7 w-7 animate-spin text-zinc-400" aria-hidden />
-        <p className="text-zinc-400">Decrypting…</p>
+        <p className="text-zinc-400">{t("vault.decrypting")}</p>
       </Centered>
     );
   }

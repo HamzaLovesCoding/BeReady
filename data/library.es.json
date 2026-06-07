@@ -1,0 +1,385 @@
+[
+  {
+    "id": "cpr-adult",
+    "category": "firstaid",
+    "title": "RCP (adultos)",
+    "icon": "HeartPulse",
+    "summary": "Compresiones torácicas con solo las manos para mantener la circulación en un adulto que no responde.",
+    "steps": [
+      "Compruebe si responde — dé golpecitos en los hombros y grite. Si no responde y no respira con normalidad, actúe de inmediato.",
+      "Llame al 911 (o pida que alguien llame) y solicite un DEA (desfibrilador externo automático) si hay uno disponible.",
+      "Coloque el talón de una mano en el centro del pecho y ponga la otra mano encima, entrelazando los dedos.",
+      "Comprima fuerte y rápido: al menos 5 cm (2 pulgadas) de profundidad, de 100 a 120 compresiones por minuto.",
+      "Deje que el pecho vuelva por completo a su posición entre compresiones y mantenga las pausas lo más breves posible.",
+      "Si tiene formación y está dispuesto, dé 2 respiraciones de rescate después de cada 30 compresiones; de lo contrario, siga solo con las compresiones.",
+      "Use un DEA en cuanto llegue y siga sus indicaciones de voz al pie de la letra.",
+      "Continúe hasta que la persona responda o hasta que la ayuda de emergencia se haga cargo."
+    ],
+    "warnings": [
+      "No interrumpa las compresiones por más de 10 segundos.",
+      "Si no tiene formación, haga RCP solo con las manos — nunca retrase las compresiones para intentar respiraciones de rescate.",
+      "Pueden producirse fracturas de costillas durante compresiones eficaces y no son motivo para detenerse."
+    ],
+    "when_to_call_911": "De inmediato, antes de iniciar la RCP, ante cualquier persona que no responda y no respire con normalidad."
+  },
+  {
+    "id": "severe-bleeding",
+    "category": "firstaid",
+    "title": "Hemorragia grave / torniquete",
+    "icon": "Droplets",
+    "summary": "Detenga una hemorragia potencialmente mortal con presión firme, taponamiento de la herida o un torniquete.",
+    "steps": [
+      "Protéjase — use guantes si los tiene, o una barrera limpia entre usted y la sangre.",
+      "Aplique presión firme y directa sobre la herida con un paño limpio o gasa, usando ambas manos y el peso de su cuerpo.",
+      "Presione de forma continua durante varios minutos — no levante el paño para mirar.",
+      "Si la sangre traspasa el paño, añada más encima; no retire la primera capa.",
+      "En una herida profunda donde no puede colocarse un torniquete, tapónela firmemente con gasa o paño limpio y siga presionando.",
+      "Ante una hemorragia grave en una extremidad que no se detiene, aplique un torniquete de 5 a 8 cm (2 a 3 pulgadas) por encima de la herida, nunca sobre una articulación.",
+      "Apriete el torniquete hasta que la hemorragia se detenga y luego fíjelo en su lugar.",
+      "Anote la hora en que se aplicó el torniquete y mantenga a la persona quieta y abrigada."
+    ],
+    "warnings": [
+      "Nunca afloje ni retire un torniquete una vez aplicado — solo deben hacerlo profesionales médicos.",
+      "Un torniquete bien aplicado es doloroso; eso es lo esperado y no es motivo para soltarlo.",
+      "No use un torniquete para una hemorragia leve que pueda controlarse con presión directa."
+    ],
+    "when_to_call_911": "Ante cualquier hemorragia que salga a chorros, no se detenga con presión firme o implique una pérdida importante de sangre."
+  },
+  {
+    "id": "burns",
+    "category": "firstaid",
+    "title": "Quemaduras",
+    "icon": "Flame",
+    "summary": "Enfríe la quemadura, proteja la piel y reconozca las quemaduras que requieren atención de emergencia.",
+    "steps": [
+      "Detenga la quemadura — aleje a la persona de la fuente y apague las llamas (deténgase, tírese al suelo y ruede).",
+      "Enfríe la quemadura con agua corriente fresca (no helada) durante 10 a 20 minutos.",
+      "Retire joyas y ropa ajustada cerca de la quemadura antes de que se hinche, salvo que estén pegadas a la piel.",
+      "Cubra la quemadura sin apretar con un apósito limpio que no se adhiera o un paño limpio.",
+      "En una quemadura leve, puede aplicar una crema hidratante ligera una vez que se haya enfriado por completo.",
+      "Mantenga a la persona abrigada en general y vigile los signos de shock."
+    ],
+    "warnings": [
+      "No aplique hielo, mantequilla, aceite, pasta de dientes ni pomadas a una quemadura grave.",
+      "No reviente las ampollas.",
+      "No despegue la ropa que esté pegada a la quemadura.",
+      "Las quemaduras químicas y eléctricas pueden ser mucho peores de lo que parecen — busque siempre atención médica."
+    ],
+    "when_to_call_911": "Ante quemaduras más grandes que la palma de la persona, quemaduras profundas, quemaduras en la cara, manos, pies, genitales o vías respiratorias, y todas las quemaduras eléctricas o químicas."
+  },
+  {
+    "id": "shock",
+    "category": "firstaid",
+    "title": "Shock",
+    "icon": "Activity",
+    "summary": "Reconozca y trate la respuesta peligrosa del cuerpo ante una lesión grave, pérdida de sangre o enfermedad.",
+    "steps": [
+      "Llame al 911 — el shock es potencialmente mortal y requiere atención médica.",
+      "Haga que la persona se acueste boca arriba.",
+      "Si no se sospecha lesión en piernas, cadera, cabeza, cuello o columna, eleve las piernas unos 30 cm (12 pulgadas).",
+      "Mantenga a la persona quieta y tranquilícela con calma.",
+      "Cúbrala con una manta o abrigo para conservar el calor corporal.",
+      "Afloje cualquier ropa ajustada.",
+      "Si vomita o sangra por la boca, gírela de lado para mantener despejada la vía respiratoria."
+    ],
+    "warnings": [
+      "Los signos incluyen piel pálida o fría y húmeda, pulso rápido y débil, respiración acelerada, confusión, debilidad o náuseas.",
+      "No eleve las piernas si causa dolor o sospecha una lesión de columna.",
+      "No dé nada de comer ni de beber, aunque la persona lo pida."
+    ],
+    "when_to_call_911": "De inmediato — la sospecha de shock siempre requiere atención médica de emergencia."
+  },
+  {
+    "id": "fractures",
+    "category": "firstaid",
+    "title": "Fracturas",
+    "icon": "Bone",
+    "summary": "Estabilice una posible fractura de hueso sin agravar la lesión.",
+    "steps": [
+      "Mantenga inmóvil la zona lesionada — no intente enderezar la extremidad ni meter un hueso de vuelta.",
+      "Detenga cualquier hemorragia con presión suave alrededor (no directamente sobre) de un hueso que sobresalga.",
+      "Inmovilice las articulaciones por encima y por debajo de la lesión con una férula y acolchado.",
+      "Aplique una compresa fría envuelta en un paño durante unos 20 minutos para reducir la hinchazón.",
+      "Mantenga a la persona quieta y trátela por shock si es necesario.",
+      "En una fractura abierta, cubra la herida con un apósito limpio antes de entablillar."
+    ],
+    "warnings": [
+      "No mueva a la persona salvo que esté en peligro, sobre todo si se sospecha una lesión de cabeza, cuello o columna.",
+      "No intente realinear el hueso.",
+      "El entumecimiento, la piel azulada o pálida, o la ausencia de pulso por debajo de la lesión son una emergencia."
+    ],
+    "when_to_call_911": "Ante sospecha de lesión de columna, cuello o cabeza, huesos que atraviesan la piel, hemorragia abundante o una extremidad que se ve azulada o se siente entumecida."
+  },
+  {
+    "id": "choking",
+    "category": "firstaid",
+    "title": "Atragantamiento",
+    "icon": "Wind",
+    "summary": "Despeje una vía respiratoria obstruida en un adulto o niño consciente con golpes en la espalda y compresiones abdominales.",
+    "steps": [
+      "Pregunte: \"¿Se está atragantando?\". Si no puede hablar, toser ni respirar, actúe de inmediato.",
+      "Pida que alguien llame al 911.",
+      "Incline a la persona hacia delante y dé 5 golpes firmes en la espalda, entre los omóplatos, con el talón de la mano.",
+      "Si eso falla, dé 5 compresiones abdominales: cierre el puño justo por encima del ombligo, sujételo con la otra mano y empuje hacia dentro y hacia arriba.",
+      "Alterne 5 golpes en la espalda y 5 compresiones abdominales hasta que salga el objeto.",
+      "Si la persona pierde el conocimiento, bájela al suelo e inicie la RCP."
+    ],
+    "warnings": [
+      "Si la persona puede toser con fuerza o hablar, anímela a seguir tosiendo y no intervenga.",
+      "Use compresiones en el pecho en lugar de abdominales si la persona está embarazada o es de complexión grande.",
+      "En un bebé menor de 1 año, dé 5 golpes en la espalda y 5 compresiones en el pecho — nunca compresiones abdominales."
+    ],
+    "when_to_call_911": "Si la vía respiratoria no puede despejarse rápidamente, la persona pierde el conocimiento o no recupera la respiración normal."
+  },
+  {
+    "id": "hypothermia",
+    "category": "firstaid",
+    "title": "Hipotermia",
+    "icon": "Snowflake",
+    "summary": "Recaliente a alguien cuya temperatura corporal ha bajado a niveles peligrosos.",
+    "steps": [
+      "Saque a la persona del frío y llévela a un lugar cálido y seco.",
+      "Quítele la ropa mojada y sustitúyala por capas secas o mantas.",
+      "Caliente primero el centro del cuerpo — pecho, cuello, cabeza e ingle — con mantas, contacto piel con piel o compresas tibias envueltas en un paño.",
+      "Si la persona está alerta y puede tragar, dele bebidas tibias, dulces y sin alcohol.",
+      "Manipule a la persona con suavidad y manténgala lo más quieta posible.",
+      "Si no responde y no respira con normalidad, inicie la RCP y continúe mientras la recalienta."
+    ],
+    "warnings": [
+      "Los signos incluyen temblores, habla entrecortada, somnolencia, confusión y respiración lenta.",
+      "No dé alcohol y no frote ni masajee las extremidades.",
+      "No aplique calor directo intenso (lámpara de calor o agua caliente) sobre la piel desnuda.",
+      "Una persona con hipotermia grave puede parecer muerta pero aún puede reanimarse — siga calentándola y pida ayuda."
+    ],
+    "when_to_call_911": "Ante confusión, temblores que cesan de repente, pérdida del conocimiento o una temperatura corporal por debajo de 35 °C (95 °F)."
+  },
+  {
+    "id": "stroke-fast",
+    "category": "firstaid",
+    "title": "Accidente cerebrovascular (FAST)",
+    "icon": "Brain",
+    "summary": "Detecte un accidente cerebrovascular con rapidez mediante el método FAST y busque ayuda de inmediato.",
+    "steps": [
+      "F — Cara (Face): pida a la persona que sonría. ¿Se le cae un lado de la cara?",
+      "A — Brazos (Arms): pídale que levante ambos brazos. ¿Uno se desvía hacia abajo?",
+      "S — Habla (Speech): pídale que repita una frase sencilla. ¿Habla de forma entrecortada o extraña?",
+      "T — Tiempo (Time): si observa cualquiera de estos signos, llame al 911 de inmediato y anote la hora en que comenzaron los síntomas.",
+      "Mantenga a la persona en calma, sentada o acostada con la cabeza ligeramente elevada.",
+      "No le dé comida, bebida ni medicamentos.",
+      "Quédese con ella y vigile su respiración hasta que llegue la ayuda."
+    ],
+    "warnings": [
+      "Otros signos incluyen entumecimiento repentino, confusión, problemas para ver, mareo o un dolor de cabeza intenso y súbito.",
+      "La hora de inicio de los síntomas determina las opciones de tratamiento — anótela con la mayor precisión posible.",
+      "No espere a ver si los síntomas pasan por sí solos."
+    ],
+    "when_to_call_911": "De inmediato, ante el primer signo de cualquier síntoma de accidente cerebrovascular — cada minuto cuenta."
+  },
+  {
+    "id": "allergic-reaction",
+    "category": "firstaid",
+    "title": "Reacción alérgica grave",
+    "icon": "Syringe",
+    "summary": "Trate una reacción alérgica potencialmente mortal (anafilaxia) con epinefrina y actuación rápida.",
+    "steps": [
+      "Llame al 911 — la anafilaxia puede ser mortal en cuestión de minutos.",
+      "Si la persona tiene un autoinyector de epinefrina (como un EpiPen), ayúdela a usarlo de inmediato.",
+      "Inyecte en la cara externa del muslo y manténgalo en su sitio durante el tiempo indicado en el dispositivo (por lo general unos 3 segundos); luego masajee la zona.",
+      "Acueste a la persona con las piernas elevadas; si vomita o le cuesta respirar, déjela sentarse o acostarse de lado.",
+      "Retire el desencadenante si puede hacerlo con seguridad (por ejemplo, un aguijón de abeja), pero nunca retrase la epinefrina.",
+      "Puede administrarse una segunda dosis a los 5 a 15 minutos si los síntomas continúan y hay otro autoinyector disponible.",
+      "Inicie la RCP si la persona deja de respirar."
+    ],
+    "warnings": [
+      "Los signos incluyen hinchazón de labios, lengua o garganta, dificultad para respirar, ronchas, vómitos, mareo o debilidad repentina.",
+      "Acuda siempre al hospital tras usar epinefrina — los síntomas pueden reaparecer.",
+      "Los antihistamínicos como Benadryl no sustituyen a la epinefrina."
+    ],
+    "when_to_call_911": "De inmediato ante cualquier dificultad para respirar, hinchazón de garganta o tras usar un autoinyector de epinefrina."
+  },
+  {
+    "id": "water-purification",
+    "category": "survival",
+    "title": "Potabilización del agua",
+    "icon": "GlassWater",
+    "summary": "Haga más segura el agua dudosa hirviéndola, desinfectándola o filtrándola.",
+    "steps": [
+      "Elija la fuente de agua más clara disponible y deje reposar el agua turbia.",
+      "Filtre primero el agua turbia con un paño limpio, una toalla de papel o un filtro de café.",
+      "Hervir es lo mejor: lleve el agua a ebullición fuerte durante 1 minuto (3 minutos por encima de 2.000 m / 6.500 ft).",
+      "Deje que el agua hervida se enfríe de forma natural antes de beberla.",
+      "Si no puede hervir, desinfecte con cloro doméstico sin perfume: unas 8 gotas (1/8 de cucharadita) de cloro al 6 % por galón (el doble si el agua está turbia).",
+      "Revuelva el cloro y deje reposar el agua 30 minutos — debe tener un leve olor a cloro.",
+      "O use pastillas potabilizadoras exactamente como indique el envase."
+    ],
+    "warnings": [
+      "Hervir y el cloro no eliminan la contaminación química, el combustible ni los metales pesados.",
+      "Nunca use cloro perfumado, apto para color o con limpiadores añadidos.",
+      "Filtrar elimina los residuos, pero no todos los microbios, salvo que el filtro esté homologado para ello."
+    ]
+  },
+  {
+    "id": "fire-starting",
+    "category": "survival",
+    "title": "Encender fuego",
+    "icon": "FlameKindling",
+    "summary": "Arme y encienda un fuego de forma segura para obtener calor, hacer señales y hervir agua.",
+    "steps": [
+      "Elija un lugar resguardado del viento y libre de ramas colgantes y maleza seca.",
+      "Despeje un círculo hasta el suelo desnudo y rodéelo de piedras si las hay.",
+      "Reúna tres tamaños de material: yesca (hierba seca, corteza, algodón), ramitas (del grosor de un lápiz) y combustible (leña más gruesa).",
+      "Arme un pequeño tipi o estructura inclinada con las ramitas sobre un montón suelto de yesca.",
+      "Encienda la yesca protegiendo la llama del viento y deje que prenda.",
+      "Añada ramitas poco a poco y luego combustible más grueso a medida que crece el fuego — no lo sofoque.",
+      "Tenga agua o tierra cerca y apague el fuego por completo antes de marcharse: mójelo, remuévalo y compruebe que no quede calor."
+    ],
+    "warnings": [
+      "Nunca encienda fuego con viento fuerte, prohibiciones de fuego o condiciones de alerta roja.",
+      "Nunca use gasolina u otros acelerantes para encender o reavivar un fuego.",
+      "Mantenga los fuegos pequeños y nunca los deje sin vigilancia."
+    ]
+  },
+  {
+    "id": "emergency-shelter",
+    "category": "survival",
+    "title": "Refugio de emergencia",
+    "icon": "Tent",
+    "summary": "Protéjase del frío, el calor, el viento y la lluvia cuando quede varado.",
+    "steps": [
+      "Resguárdese primero del viento y la precipitación, y aíslese del suelo, que roba el calor corporal.",
+      "Elija un lugar seguro lejos de cauces de inundación, árboles muertos y zonas de avalanchas o desprendimientos.",
+      "Use lo que tenga — una lona, un poncho o una manta térmica tendida entre dos soportes forma un refugio inclinado rápido.",
+      "Con frío, construya el refugio pequeño y aíslelo con hojas, ramas o restos amontonados en gran cantidad.",
+      "Con calor, busque sombra, manténgase alejado del suelo caliente y mantenga el aire en circulación.",
+      "Marque su refugio con material de colores vivos para que los rescatistas puedan verlo."
+    ],
+    "warnings": [
+      "El suelo frío y la ropa mojada causan hipotermia incluso con clima templado — aíslese siempre por debajo.",
+      "Evite las zonas bajas que pueden inundarse y las crestas expuestas donde caen los rayos.",
+      "Nunca selle por completo un refugio mientras quema algo dentro — el monóxido de carbono mata en silencio."
+    ]
+  },
+  {
+    "id": "signaling-rescue",
+    "category": "survival",
+    "title": "Señales de rescate",
+    "icon": "Megaphone",
+    "summary": "Hágase visible y audible para que los rescatistas puedan encontrarlo.",
+    "steps": [
+      "Quédese donde está si es seguro — moverse hace más difícil que lo encuentren, salvo que deba llegar a un lugar seguro.",
+      "Use el patrón universal de socorro: cualquier señal repetida de tres en tres (3 silbidos, 3 fuegos, 3 destellos).",
+      "De día, refleje la luz con un espejo de señales o cualquier objeto reflectante hacia aeronaves o personas lejanas.",
+      "Disponga señales grandes en el suelo, en un claro, con material que contraste — una \"X\" significa que necesita ayuda.",
+      "De noche, use una linterna, un fuego o la pantalla del teléfono; SOS son tres destellos cortos, tres largos y tres cortos.",
+      "Un silbato se oye mucho más lejos que su voz y ahorra energía — tres silbidos significan ayuda.",
+      "Conserve la batería del teléfono; enciéndalo de vez en cuando para llamar o enviar un mensaje al 911 y compartir su ubicación."
+    ],
+    "warnings": [
+      "No encienda un fuego de señales donde pueda propagarse a un incendio forestal.",
+      "No se agote gritando — use un silbato o señales visuales en su lugar.",
+      "Los colores vivos y el movimiento atraen la atención; la quietud y el camuflaje no."
+    ],
+    "when_to_call_911": "Siempre que tenga señal — un mensaje de texto al 911 puede entrar incluso cuando una llamada de voz no lo logra."
+  },
+  {
+    "id": "navigation-no-gps",
+    "category": "survival",
+    "title": "Orientación básica sin GPS",
+    "icon": "Compass",
+    "summary": "Encuentre el rumbo usando el sol, un reloj, las estrellas y trucos sencillos.",
+    "steps": [
+      "El sol sale por el este y se pone por el oeste — siga su recorrido para mantener un rumbo aproximado.",
+      "Método de la sombra de un palo: marque la punta de la sombra de un palo, espere unos 15 minutos y márquela de nuevo; la línea entre las marcas corre aproximadamente de este a oeste.",
+      "De noche, en el hemisferio norte, localice la estrella Polar usando las dos estrellas indicadoras de la Osa Mayor — señala el norte.",
+      "Con un reloj analógico, apunte la manecilla de las horas hacia el sol; el punto medio entre ella y las 12 indica aproximadamente el sur (hemisferio norte).",
+      "Elija un punto de referencia lejano en la dirección elegida y camine hacia él; luego elija otro para mantener una línea recta.",
+      "Los arroyos suelen bajar hacia donde hay gente, pero sígalos solo si el terreno es seguro."
+    ],
+    "warnings": [
+      "Estos métodos son aproximados — combine varios y vuelva a comprobar a menudo.",
+      "Evite desplazarse de noche o con niebla y condiciones de visibilidad nula, salvo que sea necesario.",
+      "Si está perdido, suele ser más seguro quedarse quieto y hacer señales que seguir vagando."
+    ]
+  },
+  {
+    "id": "food-safety",
+    "category": "survival",
+    "title": "Seguridad alimentaria en emergencias",
+    "icon": "Utensils",
+    "summary": "Decida qué es seguro comer tras un corte de luz, una inundación o un desastre.",
+    "steps": [
+      "Mantenga cerradas las puertas del refrigerador y del congelador — un refrigerador conserva los alimentos seguros unas 4 horas, y un congelador lleno unas 48 horas.",
+      "Coma primero los alimentos perecederos y luego los secos y enlatados, para reducir el desperdicio.",
+      "Use un termómetro de electrodomésticos: los alimentos refrigerados que superen los 4 °C (40 °F) durante más de 2 horas deben desecharse.",
+      "Un producto congelado puede volver a congelarse si aún tiene cristales de hielo o está a 4 °C (40 °F) o menos.",
+      "Deseche cualquier alimento que haya tocado agua de inundación, huela o se vea mal, o venga en una lata dañada, hinchada u oxidada.",
+      "Guarde los alimentos enlatados y envasados en un lugar limpio, seco y accesible."
+    ],
+    "warnings": [
+      "En caso de duda, deséchelo — por lo general no se pueden oler ni ver los microbios de los alimentos.",
+      "Nunca pruebe un alimento para comprobar si es seguro.",
+      "Deseche los alimentos en envases que no puedan desinfectarse (cartón, tapa de rosca, tapa a presión) tras una inundación."
+    ]
+  },
+  {
+    "id": "essential-knots",
+    "category": "survival",
+    "title": "Nudos esenciales",
+    "icon": "Anchor",
+    "summary": "Unos cuantos nudos fiables para refugio, asegurar equipo y rescate.",
+    "steps": [
+      "Nudo llano — une dos cuerdas del mismo grosor: derecha sobre izquierda y luego izquierda sobre derecha. Bueno para atar y cerrar fardos.",
+      "As de guía (bowline) — hace un lazo fijo que no se desliza ni se aprieta bajo carga; útil para asegurar una cuerda alrededor de un objeto.",
+      "Dos medios cotes — ata una cuerda a un poste o anilla: rodee el objeto y luego pase la cuerda dos veces alrededor de sí misma.",
+      "Nudo tensor — un lazo ajustable para los vientos de la tienda que sujeta bajo tensión pero se desliza para apretar.",
+      "Ballestrinque — fija rápidamente una cuerda a un poste y es un buen inicio para amarres.",
+      "Practique cada nudo hasta que pueda hacerlo sin mirar — el estrés y el frío entorpecen las manos."
+    ],
+    "warnings": [
+      "Nunca confíe el peso total de una persona a un solo nudo sin formación y equipo de rescate adecuados.",
+      "Inspeccione la cuerda en busca de deshilachado o daños antes de someterla a carga.",
+      "Un nudo flojo o incorrecto puede fallar bajo carga — acomode y apriete cada nudo."
+    ]
+  },
+  {
+    "id": "weather-signs",
+    "category": "survival",
+    "title": "Interpretar las señales del clima",
+    "icon": "CloudRain",
+    "summary": "Lea las nubes, el viento y el cielo para anticipar un clima peligroso.",
+    "steps": [
+      "Observe las nubes: los cirros altos y tenues que se espesan y descienden suelen anunciar lluvia en un día.",
+      "Los cúmulos altos y verticales que se forman por la tarde pueden traer tormentas, rayos y granizo.",
+      "Un halo o anillo alrededor del sol o la luna suele indicar la llegada de un frente cálido y lluvia.",
+      "\"Cielo rojo de noche, alegría del marinero; cielo rojo de mañana, marinero alerta\" — un amanecer rojo puede indicar que se acerca una tormenta.",
+      "Observe los cambios de viento y una calma repentina o los oídos que se tapan (caída de presión) — suelen preceder a las tormentas.",
+      "Si ve un rayo u oye un trueno, busque refugio de inmediato: cuando truena, vaya a cubierto."
+    ],
+    "warnings": [
+      "Las señales populares son guías aproximadas, no garantías — cuando amenace un clima severo, actúe pronto.",
+      "Las inundaciones repentinas pueden llegar sin que llueva donde usted está — abandone las zonas bajas si sube el agua.",
+      "Un rayo puede caer hasta a 16 km (10 millas) de una tormenta; no espere a que llueva para refugiarse."
+    ]
+  },
+  {
+    "id": "animal-threats",
+    "category": "survival",
+    "title": "Evitar amenazas de animales e insectos",
+    "icon": "PawPrint",
+    "summary": "Prevenga y responda a los encuentros con fauna silvestre, serpientes e insectos.",
+    "steps": [
+      "Guarde la comida y la basura selladas y lejos de su refugio para no atraer animales.",
+      "Haga ruido al desplazarse para no sorprender a la fauna; mantenga una buena distancia con todo animal y nunca los alimente ni los acorrale.",
+      "Si se topa con un gran depredador, no corra — yérgase, hágase ver grande, retroceda despacio y hable con firmeza.",
+      "Observe dónde pisa y dónde mete las manos, y use un palo para revisar la maleza, los troncos y las zonas rocosas en busca de serpientes.",
+      "Ante una mordedura de serpiente, mantenga a la persona en calma y quieta, conserve la mordedura por debajo del nivel del corazón, retire objetos ajustados y busque ayuda médica rápido.",
+      "Prevenga las picaduras con mangas largas y repelente; revísese a diario en busca de garrapatas y retire una tirando recto hacia afuera con pinzas, cerca de la piel."
+    ],
+    "warnings": [
+      "Nunca succione el veneno, corte la herida ni aplique hielo o un torniquete a una mordedura de serpiente.",
+      "La respuesta ante un oso varía según la especie — defiéndase de un oso negro, pero hágase el muerto ante un oso pardo a la defensiva.",
+      "Vigile una reacción alérgica grave a las picaduras y mordeduras (consulte Reacción alérgica grave)."
+    ],
+    "when_to_call_911": "Ante mordeduras de serpientes o arañas venenosas, mordeduras de animales que rompan la piel, o cualquier mordedura con hinchazón que se extiende, dificultad para respirar o signos de una reacción alérgica grave."
+  }
+]

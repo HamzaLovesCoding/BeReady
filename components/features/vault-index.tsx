@@ -1,16 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Loader2, Lock, Plus } from "lucide-react";
+import Link from "next/link";
+import { Loader2, Lock, Plus, ShieldCheck, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { VaultUnlock } from "@/components/features/vault-unlock";
 import { VaultEmptyState } from "@/components/features/vault-empty-state";
 import { VaultCard } from "@/components/features/vault-card";
+import { LegacyContactCard } from "@/components/features/legacy-contact-card";
 import { PageTransition } from "@/components/features/page-transition";
 import { useVaultStore } from "@/stores/vault";
 import { addVaultDoc, listVaultDocs, type VaultMeta } from "@/lib/db";
 import { encrypt } from "@/lib/crypto";
 import { log } from "@/lib/log";
+import { useT } from "@/lib/i18n";
 
 const ACCEPT = "application/pdf,image/*";
 
@@ -22,13 +25,20 @@ function docTypeFor(mimeType: string): string {
 
 /** Vault index: gate, then a 2-column grid of encrypted documents. */
 export function VaultIndex() {
+  const t = useT();
   const unlocked = useVaultStore((s) => s.unlocked);
   const vaultKey = useVaultStore((s) => s.key);
   const lock = useVaultStore((s) => s.lock);
+  const isRecoverySetUp = useVaultStore((s) => s.isRecoverySetUp);
+  const refreshRecoveryStatus = useVaultStore((s) => s.refreshRecoveryStatus);
+  const unlockMethod = useVaultStore((s) => s.unlockMethod);
+  const legacyInfo = useVaultStore((s) => s.legacyInfo);
+  const loadLegacyInfo = useVaultStore((s) => s.loadLegacyInfo);
 
   const [docs, setDocs] = useState<VaultMeta[] | null>(null);
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [legacyDismissed, setLegacyDismissed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const reload = useCallback(async () => {
@@ -36,13 +46,17 @@ export function VaultIndex() {
       setDocs(await listVaultDocs());
     } catch (err) {
       log.error("vault: list failed", err);
-      setError("Could not read your documents.");
+      setError("vault.errReadDocs");
     }
   }, []);
 
   useEffect(() => {
-    if (unlocked) void reload();
-  }, [unlocked, reload]);
+    if (unlocked) {
+      void reload();
+      void refreshRecoveryStatus();
+      void loadLegacyInfo();
+    }
+  }, [unlocked, reload, refreshRecoveryStatus, loadLegacyInfo]);
 
   async function handleFiles(files: FileList | null) {
     if (!files?.length || !vaultKey) return;
@@ -67,7 +81,7 @@ export function VaultIndex() {
       await reload();
     } catch (err) {
       log.error("vault: add document failed", err); // never logs file contents
-      setError("Could not add that file. Please try again.");
+      setError("vault.errAddFile");
     } finally {
       setAdding(false);
       if (inputRef.current) inputRef.current.value = "";
@@ -81,22 +95,51 @@ export function VaultIndex() {
     <PageTransition className="mx-auto max-w-md space-y-6 px-5 pb-32 pt-8 sm:max-w-lg sm:pt-12">
       <header className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight text-zinc-50">Document Vault</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-zinc-50">{t("vault.title")}</h1>
           <p className="mt-2 text-sm text-zinc-500">
-            AES-256 encrypted · stored only on this device
+            {t("vault.indexSubtitle")}
           </p>
         </div>
         <Button
           variant="ghost"
           size="sm"
           onClick={lock}
-          aria-label="Lock vault"
+          aria-label={t("vault.ariaLock")}
           className="shrink-0"
         >
           <Lock className="h-4 w-4" aria-hidden />
-          Lock
+          {t("vault.lock")}
         </Button>
       </header>
+
+      {unlockMethod === "recovery" && legacyInfo && (
+        <LegacyContactCard info={legacyInfo} />
+      )}
+
+      {!isRecoverySetUp && !legacyDismissed && (
+        <div className="flex items-start gap-3 rounded-xl border border-amber-900/50 bg-amber-950/40 p-4">
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" aria-hidden />
+          <div className="min-w-0 flex-1">
+            <p className="text-sm text-amber-100">
+              {t("vault.legacyBanner")}
+            </p>
+            <Link
+              href="/vault/legacy"
+              className="mt-2 inline-block text-sm font-semibold text-amber-300 hover:text-amber-200"
+            >
+              {t("vault.setUp")}
+            </Link>
+          </div>
+          <button
+            type="button"
+            onClick={() => setLegacyDismissed(true)}
+            aria-label={t("vault.ariaDismissLegacy")}
+            className="-m-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-amber-400/70 hover:text-amber-200"
+          >
+            <X className="h-4 w-4" aria-hidden />
+          </button>
+        </div>
+      )}
 
       <input
         ref={inputRef}
@@ -116,12 +159,12 @@ export function VaultIndex() {
         ) : (
           <Plus className="h-5 w-5" aria-hidden />
         )}
-        {adding ? "Encrypting…" : "Add document"}
+        {adding ? t("vault.encrypting") : t("vault.addDocument")}
       </Button>
 
       {error && (
         <p role="alert" className="text-center text-sm text-red-400">
-          {error}
+          {t(error)}
         </p>
       )}
 
@@ -136,6 +179,18 @@ export function VaultIndex() {
           {docs.map((meta) => (
             <VaultCard key={meta.id} meta={meta} />
           ))}
+        </div>
+      )}
+
+      {isRecoverySetUp && (
+        <div className="pt-4 text-center">
+          <Link
+            href="/vault/legacy"
+            className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-zinc-200"
+          >
+            <ShieldCheck className="h-4 w-4" aria-hidden />
+            {t("vault.manageLegacy")}
+          </Link>
         </div>
       )}
     </PageTransition>

@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { File, FileText, Image as ImageIcon } from "lucide-react";
 import type { VaultMeta } from "@/lib/db";
 import { formatBytes, formatDate } from "@/lib/utils";
+import { useLocale } from "@/stores/locale";
 
 function iconFor(mimeType: string) {
   if (mimeType.startsWith("image/")) return ImageIcon;
@@ -11,6 +14,7 @@ function iconFor(mimeType: string) {
 
 /** A single document card in the 2-column vault grid. */
 export function VaultCard({ meta }: { meta: VaultMeta }) {
+  const locale = useLocale();
   const Icon = iconFor(meta.mimeType);
   return (
     <Link
@@ -25,7 +29,7 @@ export function VaultCard({ meta }: { meta: VaultMeta }) {
           {meta.label}
         </p>
         <p className="mt-0.5 text-xs text-zinc-400">
-          {formatDate(meta.createdAt)} · {formatBytes(meta.size)}
+          {formatDate(meta.createdAt, locale)} · {formatBytes(meta.size)}
         </p>
       </div>
     </Link>

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { animate, motion } from "framer-motion";
+import { useT } from "@/lib/i18n";
 
 type Props = {
   score: number;
@@ -18,14 +19,16 @@ function colorFor(s: number) {
   return { from: "#dc2626", to: "#ef4444", glow: "220,38,38" }; // red
 }
 
-function subtitleFor(s: number) {
-  if (s >= 75) return "Mission ready";
-  if (s >= 50) return "Well prepared";
-  if (s >= 25) return "Building readiness";
-  return "Just getting started";
+/** Translation key for the readiness band. */
+export function scoreBandKey(s: number) {
+  if (s >= 75) return "score.missionReady";
+  if (s >= 50) return "score.wellPrepared";
+  if (s >= 25) return "score.building";
+  return "score.starting";
 }
 
 export function ScoreRing({ score, size = 240, strokeWidth = 8, subtitle = false }: Props) {
+  const t = useT();
   const gradientId = useId();
   const pct = Math.min(Math.max(Math.round(score), 0), 100);
   const r = (size - strokeWidth) / 2;
@@ -87,7 +90,7 @@ export function ScoreRing({ score, size = 240, strokeWidth = 8, subtitle = false
         </div>
       </div>
       {subtitle && (
-        <p className="mt-6 text-center text-base text-zinc-400">{subtitleFor(pct)}</p>
+        <p className="mt-6 text-center text-base text-zinc-400">{t(scoreBandKey(pct))}</p>
       )}
     </div>
   );

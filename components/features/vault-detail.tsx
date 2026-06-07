@@ -10,9 +10,11 @@ import { VaultDocActions } from "@/components/features/vault-doc-actions";
 import { useVaultStore } from "@/stores/vault";
 import { getVaultDoc, type VaultMeta } from "@/lib/db";
 import { log } from "@/lib/log";
+import { useT } from "@/lib/i18n";
 
 /** Full-screen viewer for one encrypted document, with rename/delete actions. */
 export function VaultDetail({ id }: { id: number }) {
+  const t = useT();
   const router = useRouter();
   const unlocked = useVaultStore((s) => s.unlocked);
   const vaultKey = useVaultStore((s) => s.key);
@@ -46,17 +48,17 @@ export function VaultDetail({ id }: { id: number }) {
       <header className="flex items-center justify-between border-b border-zinc-800 px-2 py-2">
         <Link
           href="/vault"
-          aria-label="Back to vault"
+          aria-label={t("vault.ariaBack")}
           className="flex h-11 w-11 items-center justify-center rounded-full text-zinc-300 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
         >
           <ArrowLeft className="h-5 w-5" aria-hidden />
         </Link>
         <p className="min-w-0 flex-1 truncate px-2 text-center font-semibold text-zinc-50">
-          {meta ? meta.label : "Document"}
+          {meta ? meta.label : t("vault.documentFallback")}
         </p>
         <button
           onClick={() => setMenuOpen(true)}
-          aria-label="Document options"
+          aria-label={t("vault.ariaOptions")}
           disabled={!meta}
           className="flex h-11 w-11 items-center justify-center rounded-full text-zinc-300 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:opacity-40"
         >
@@ -66,9 +68,9 @@ export function VaultDetail({ id }: { id: number }) {
 
       <div className="h-[calc(100dvh-9rem)] min-h-[60dvh] bg-zinc-950">
         {meta === undefined ? (
-          <Centered>Loading…</Centered>
+          <Centered>{t("vault.loading")}</Centered>
         ) : meta === null ? (
-          <Centered>This document no longer exists.</Centered>
+          <Centered>{t("vault.notExist")}</Centered>
         ) : (
           <VaultViewer
             meta={meta}

@@ -13,6 +13,14 @@ export const VAULT_IV_LENGTH = 12; // bytes
 export const VAULT_SALT_LENGTH = 16; // bytes, for the passphrase KDF
 export const VAULT_PBKDF2_ITERATIONS = 310_000; // OWASP-recommended floor for PBKDF2-SHA256
 
+// Legacy Vault — recovery code (second wrapping of the same master key)
+// Alphabet excludes ambiguous chars (0/O/1/I/L). 32 chars divides 256 evenly, so
+// mapping a random byte with `% 32` is unbiased.
+export const VAULT_RECOVERY_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+export const VAULT_RECOVERY_CODE_LENGTH = 24; // chars, excluding hyphens
+export const VAULT_RECOVERY_GROUP_SIZE = 4; // formatted as 6 groups of 4
+export const VAULT_RECOVERY_PBKDF2_ITERATIONS = 300_000;
+
 // SOS
 export const SOS_COUNTDOWN_SECONDS = 5;
 export const SOS_MAX_CONTACTS = 5;

@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { cn, formatCountdown } from "@/lib/utils";
 import { alertColors, type AlertSeverityLevel } from "@/config/theme";
 import type { Alert } from "@/stores/alerts";
+import { useT } from "@/lib/i18n";
+import { useLocale } from "@/stores/locale";
 
 type Props = {
   alert: Alert;
@@ -23,11 +25,11 @@ const SEVERITY_BADGE: Record<AlertSeverityLevel, React.ComponentProps<typeof Bad
   Unknown: "default",
 };
 
-function formatExact(value: string): string | null {
+function formatExact(value: string, locale: string): string | null {
   if (!value) return null;
   const ts = new Date(value).getTime();
   if (Number.isNaN(ts)) return null;
-  return new Date(ts).toLocaleString(undefined, {
+  return new Date(ts).toLocaleString(locale === "es" ? "es-ES" : "en-US", {
     month: "short",
     day: "numeric",
     hour: "numeric",
@@ -36,9 +38,11 @@ function formatExact(value: string): string | null {
 }
 
 export function AlertCard({ alert, now, expanded = false, onToggle }: Props) {
+  const t = useT();
+  const locale = useLocale();
   const cfg = alertColors[alert.severity] ?? alertColors.Unknown;
-  const countdown = formatCountdown(alert.expires, now);
-  const expired = countdown === "Expired";
+  const countdown = formatCountdown(alert.expires, now, locale);
+  const expired = !!alert.expires && new Date(alert.expires).getTime() <= now;
   const panelId = `alert-panel-${alert.id}`;
 
   return (
@@ -57,12 +61,12 @@ export function AlertCard({ alert, now, expanded = false, onToggle }: Props) {
       >
         <div className="min-w-0 flex-1">
           <div className="mb-1.5 flex items-center gap-2">
-            <Badge variant={SEVERITY_BADGE[alert.severity]}>{alert.severity}</Badge>
+            <Badge variant={SEVERITY_BADGE[alert.severity]}>{t(`alert.sev.${alert.severity}`)}</Badge>
             <span className={cn("truncate text-sm font-bold", cfg.text)}>{alert.event}</span>
             {!alert.read && (
               <span
                 className="ml-auto h-2 w-2 shrink-0 rounded-full bg-red-500"
-                aria-label="Unread"
+                aria-label={t("alerts.ariaUnread")}
               />
             )}
           </div>
@@ -104,7 +108,7 @@ export function AlertCard({ alert, now, expanded = false, onToggle }: Props) {
           {alert.instruction && (
             <div className="rounded-lg border border-amber-700/40 bg-amber-950/40 p-3">
               <p className="mb-1 text-xs font-bold uppercase tracking-wide text-amber-400">
-                What to do
+                {t("alerts.whatToDo")}
               </p>
               <p className="whitespace-pre-line text-sm leading-relaxed text-amber-100">
                 {alert.instruction}
@@ -112,16 +116,16 @@ export function AlertCard({ alert, now, expanded = false, onToggle }: Props) {
             </div>
           )}
           <dl className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-zinc-500">
-            {formatExact(alert.effective) && (
+            {formatExact(alert.effective, locale) && (
               <div>
-                <dt className="inline font-medium text-zinc-400">Effective: </dt>
-                <dd className="inline">{formatExact(alert.effective)}</dd>
+                <dt className="inline font-medium text-zinc-400">{t("alerts.effective")}</dt>
+                <dd className="inline">{formatExact(alert.effective, locale)}</dd>
               </div>
             )}
-            {formatExact(alert.expires) && (
+            {formatExact(alert.expires, locale) && (
               <div>
-                <dt className="inline font-medium text-zinc-400">Expires: </dt>
-                <dd className="inline">{formatExact(alert.expires)}</dd>
+                <dt className="inline font-medium text-zinc-400">{t("alerts.expires")}</dt>
+                <dd className="inline">{formatExact(alert.expires, locale)}</dd>
               </div>
             )}
           </dl>

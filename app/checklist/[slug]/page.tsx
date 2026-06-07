@@ -18,5 +18,5 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function ChecklistCategoryPage({ params }: Props) {
   const cat = ALL_CATEGORIES.find((c) => c.slug === params.slug);
   if (!cat) notFound();
-  return <ChecklistDetail category={cat} />;
+  return <ChecklistDetail slug={cat.slug} />;
 }

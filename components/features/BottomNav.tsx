@@ -5,25 +5,27 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Home, CheckSquare, BookOpen, Map, Bell } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 const NAV_ITEMS = [
-  { href: "/",          label: "Home",     Icon: Home },
-  { href: "/checklist", label: "Checklist",Icon: CheckSquare },
-  { href: "/library",   label: "Library",  Icon: BookOpen },
-  { href: "/map",       label: "Map",      Icon: Map },
-  { href: "/alerts",    label: "Alerts",   Icon: Bell },
+  { href: "/",          labelKey: "nav.home",      Icon: Home },
+  { href: "/checklist", labelKey: "nav.checklist", Icon: CheckSquare },
+  { href: "/library",   labelKey: "nav.library",   Icon: BookOpen },
+  { href: "/map",       labelKey: "nav.map",       Icon: Map },
+  { href: "/alerts",    labelKey: "nav.alerts",    Icon: Bell },
 ];
 
 export function BottomNav() {
   const pathname = usePathname();
+  const t = useT();
 
   return (
     <nav
-      aria-label="Main navigation"
+      aria-label={t("nav.ariaMain")}
       className="fixed bottom-0 inset-x-0 z-40 flex h-20 items-stretch border-t border-zinc-800 bg-zinc-950/80 backdrop-blur-xl"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      {NAV_ITEMS.map(({ href, label, Icon }) => {
+      {NAV_ITEMS.map(({ href, labelKey, Icon }) => {
         const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
         return (
           <Link
@@ -44,7 +46,7 @@ export function BottomNav() {
               />
             )}
             <Icon className="h-5 w-5" aria-hidden="true" />
-            <span>{label}</span>
+            <span>{t(labelKey)}</span>
           </Link>
         );
       })}

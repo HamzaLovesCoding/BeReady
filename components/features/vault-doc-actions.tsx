@@ -5,6 +5,7 @@ import { Pencil, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { deleteVaultDoc, renameVaultDoc, type VaultMeta } from "@/lib/db";
 import { log } from "@/lib/log";
+import { useT } from "@/lib/i18n";
 
 /**
  * Long-press / menu actions for a document: Rename and Delete (with confirmation).
@@ -23,6 +24,7 @@ export function VaultDocActions({
   onChanged: () => void;
   onDeleted: () => void;
 }) {
+  const t = useT();
   const [mode, setMode] = useState<"menu" | "rename" | "delete">("menu");
   const [name, setName] = useState(meta.label);
   const [busy, setBusy] = useState(false);
@@ -78,7 +80,7 @@ export function VaultDocActions({
               <p className="min-w-0 truncate font-semibold text-zinc-50">{meta.label}</p>
               <button
                 onClick={close}
-                aria-label="Close"
+                aria-label={t("vault.ariaClose")}
                 className="shrink-0 rounded-full p-2 text-zinc-400 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
               >
                 <X className="h-5 w-5" aria-hidden />
@@ -89,24 +91,24 @@ export function VaultDocActions({
               onClick={() => setMode("rename")}
               className="w-full justify-start"
             >
-              <Pencil className="h-5 w-5" aria-hidden /> Rename
+              <Pencil className="h-5 w-5" aria-hidden /> {t("vault.rename")}
             </Button>
             <Button
               variant="destructive"
               onClick={() => setMode("delete")}
               className="w-full justify-start"
             >
-              <Trash2 className="h-5 w-5" aria-hidden /> Delete
+              <Trash2 className="h-5 w-5" aria-hidden /> {t("vault.delete")}
             </Button>
           </>
         )}
 
         {mode === "rename" && (
           <>
-            <p className="font-semibold text-zinc-50">Rename document</p>
+            <p className="font-semibold text-zinc-50">{t("vault.renameDocument")}</p>
             <input
               autoFocus
-              aria-label="Document name"
+              aria-label={t("vault.ariaDocName")}
               value={name}
               onChange={(e) => setName(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleRename()}
@@ -114,10 +116,10 @@ export function VaultDocActions({
             />
             <div className="flex gap-3">
               <Button variant="ghost" onClick={() => setMode("menu")} className="flex-1">
-                Cancel
+                {t("vault.cancel")}
               </Button>
               <Button onClick={handleRename} disabled={busy} className="flex-1">
-                Save
+                {t("vault.saveBtn")}
               </Button>
             </div>
           </>
@@ -125,14 +127,13 @@ export function VaultDocActions({
 
         {mode === "delete" && (
           <>
-            <p className="font-semibold text-zinc-50">Delete this document?</p>
+            <p className="font-semibold text-zinc-50">{t("vault.deleteConfirmTitle")}</p>
             <p className="text-sm text-zinc-400">
-              This permanently removes the encrypted file from this device. It cannot
-              be undone.
+              {t("vault.deleteConfirmBody")}
             </p>
             <div className="flex gap-3">
               <Button variant="ghost" onClick={() => setMode("menu")} className="flex-1">
-                Cancel
+                {t("vault.cancel")}
               </Button>
               <Button
                 variant="destructive"
@@ -140,7 +141,7 @@ export function VaultDocActions({
                 disabled={busy}
                 className="flex-1"
               >
-                Delete
+                {t("vault.delete")}
               </Button>
             </div>
           </>

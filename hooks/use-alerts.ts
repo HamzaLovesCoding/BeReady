@@ -45,17 +45,10 @@ export function useAlerts() {
       const offline = typeof navigator !== "undefined" && !navigator.onLine;
       if (cachedAt !== null) {
         setAlerts(cached, { fetchedAt: cachedAt, fromCache: true });
-        setError(
-          offline
-            ? "You're offline — showing cached alerts."
-            : "Couldn't reach the National Weather Service — showing cached alerts."
-        );
+        // Store a translation key; the feed renders it through t() so it reacts to locale.
+        setError(offline ? "alerts.err.offlineCached" : "alerts.err.unreachableCached");
       } else {
-        setError(
-          offline
-            ? "You're offline — no alerts cached yet."
-            : "Couldn't reach the National Weather Service."
-        );
+        setError(offline ? "alerts.err.offlineNone" : "alerts.err.unreachableNone");
       }
     } finally {
       setLoading(false);

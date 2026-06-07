@@ -12,6 +12,8 @@ import {
 } from "@/lib/constants";
 import { log } from "@/lib/log";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
+import { useLocale } from "@/stores/locale";
 
 /**
  * Full-screen SOS broadcast. Streams live GPS, can flash the screen as a strobe,
@@ -19,6 +21,8 @@ import { cn } from "@/lib/utils";
  * Stop button tears all of it down and returns the store to idle.
  */
 export function SosActive() {
+  const t = useT();
+  const locale = useLocale();
   const cancel = useSosStore((s) => s.cancel);
   const contacts = useSosStore((s) => s.contacts);
   const customMessage = useSosStore((s) => s.customMessage);
@@ -98,7 +102,7 @@ export function SosActive() {
     : null;
   const smsUri = buildSmsUriMulti(
     contacts.map((c) => c.phone),
-    buildSosMessage(coords, customMessage)
+    buildSosMessage(coords, customMessage, locale)
   );
 
   return (
@@ -110,13 +114,13 @@ export function SosActive() {
 
       <header className="flex items-center justify-center gap-3">
         <span className="h-3 w-3 animate-ping rounded-full bg-red-300" aria-hidden />
-        <h1 className="text-2xl font-black uppercase tracking-[0.2em]">SOS Active</h1>
+        <h1 className="text-2xl font-black uppercase tracking-[0.2em]">{t("sos.active")}</h1>
       </header>
 
       {/* Live GPS */}
       <div className="flex flex-1 flex-col items-center justify-center" aria-live="polite">
         <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-red-200">
-          Live location
+          {t("sos.liveLocation")}
         </p>
         <p className="font-mono text-5xl font-bold leading-tight sm:text-6xl">{lat}</p>
         <p className="font-mono text-5xl font-bold leading-tight sm:text-6xl">{lng}</p>
@@ -128,11 +132,11 @@ export function SosActive() {
             className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-red-950/60 px-4 py-2 text-sm font-medium text-red-100 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <MapPin className="h-4 w-4" aria-hidden />
-            Open in Google Maps
+            {t("sos.openInGoogleMaps")}
           </a>
         ) : (
           <p className="mt-4 text-sm text-red-200">
-            {error ? "Location unavailable — searching…" : "Acquiring GPS…"}
+            {error ? t("sos.locUnavailable") : t("sos.acquiringGps")}
           </p>
         )}
       </div>
@@ -143,13 +147,13 @@ export function SosActive() {
           active={strobe}
           onClick={() => setStrobe((s) => !s)}
           icon={<Zap className="h-6 w-6" aria-hidden />}
-          label={strobe ? "Stop Strobe Light" : "Strobe Light"}
+          label={strobe ? t("sos.strobeOn") : t("sos.strobeOff")}
         />
         <ActionButton
           active={alarmOn}
           onClick={toggleAlarm}
           icon={<Volume2 className="h-6 w-6" aria-hidden />}
-          label={alarmOn ? "Stop Alarm" : "Sound Alarm"}
+          label={alarmOn ? t("sos.alarmOn") : t("sos.alarmOff")}
         />
         {contacts.length > 0 ? (
           <a
@@ -157,15 +161,15 @@ export function SosActive() {
             className="flex h-16 w-full items-center justify-center gap-3 rounded-2xl bg-white text-lg font-bold text-red-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-red-900 active:scale-[0.98]"
           >
             <MessageSquare className="h-6 w-6" aria-hidden />
-            Send SOS Text ({contacts.length})
+            {t("sos.sendText", { count: contacts.length })}
           </a>
         ) : (
           <p className="rounded-2xl bg-red-950/50 px-4 py-3 text-center text-sm text-red-100">
-            No emergency contacts saved.{" "}
+            {t("sos.noContacts1")}
             <a href="/settings/contacts" className="font-semibold underline">
-              Add one
-            </a>{" "}
-            to send your location.
+              {t("sos.addOne")}
+            </a>
+            {t("sos.noContacts2")}
           </p>
         )}
       </div>
@@ -176,7 +180,7 @@ export function SosActive() {
         className="mt-4 flex h-16 w-full items-center justify-center gap-3 rounded-2xl border-2 border-red-300/60 bg-red-950 text-lg font-bold uppercase tracking-wider text-white hover:bg-red-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white active:scale-[0.98]"
       >
         <Square className="h-6 w-6 fill-current" aria-hidden />
-        Stop SOS
+        {t("sos.stop")}
       </button>
 
       <audio ref={audioRef} src={SOS_ALARM_SRC} loop preload="auto" />

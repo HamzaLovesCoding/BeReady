@@ -1,0 +1,283 @@
+[
+  {
+    "slug": "go-bag",
+    "name": "Mochila de emergencia",
+    "icon": "Backpack",
+    "items": [
+      {
+        "id": "go-1",
+        "title": "Mochila o bolso impermeable",
+        "description": "Una mochila de 30 a 50 litros, lo bastante grande para suministros de 3 días para su hogar. El forro impermeable protege el contenido si le sorprende la lluvia.",
+        "recommended": true
+      },
+      {
+        "id": "go-2",
+        "title": "Agua portátil (1 litro como mínimo)",
+        "description": "Mantenga siempre una botella sellada de 1 litro en su mochila. Reemplace el sello cada 6 meses.",
+        "recommended": true
+      },
+      {
+        "id": "go-3",
+        "title": "Barras energéticas o bocadillos no perecederos",
+        "description": "Al menos 1.200 calorías por persona. Elija productos con una vida útil de 2 años o más y renuévelos cada año.",
+        "recommended": true
+      },
+      {
+        "id": "go-4",
+        "title": "Manta térmica de emergencia",
+        "description": "Refleja hasta el 90 % del calor corporal. Pesa menos de 60 gramos y se pliega al tamaño de una baraja de cartas.",
+        "recommended": true
+      },
+      {
+        "id": "go-5",
+        "title": "Linterna frontal LED con pilas de repuesto",
+        "description": "Prefiera una linterna frontal antes que una de mano para tener las manos libres. Cambie las pilas cada año y guarde repuestos en la mochila.",
+        "recommended": true
+      },
+      {
+        "id": "go-6",
+        "title": "Botiquín básico de primeros auxilios",
+        "description": "Vendas, toallitas antisépticas, gasas, cinta médica y los medicamentos recetados que necesite para 3 días.",
+        "recommended": true
+      },
+      {
+        "id": "go-7",
+        "title": "Herramienta múltiple o navaja plegable",
+        "description": "Útil para cortar cinturones de seguridad, abrir paquetes y hacer reparaciones básicas. Manténgala accesible en un bolsillo exterior.",
+        "recommended": false
+      },
+      {
+        "id": "go-8",
+        "title": "Silbato para pedir ayuda",
+        "description": "Un silbato metálico sin bolita se oye más lejos que su voz y funciona aunque esté mojado. Sujete uno a cada correa de la mochila.",
+        "recommended": true
+      },
+      {
+        "id": "go-9",
+        "title": "Dinero en efectivo en billetes pequeños",
+        "description": "Los cajeros y las terminales de tarjeta fallan durante los desastres. Tenga al menos 100 dólares en billetes pequeños — los de cinco y diez son los más útiles.",
+        "recommended": true
+      },
+      {
+        "id": "go-10",
+        "title": "Juego adicional de llaves de casa y del auto",
+        "description": "Guarde un juego completo de copias en una bolsa sellada dentro de su mochila para no quedarse sin acceso durante una evacuación.",
+        "recommended": false
+      }
+    ]
+  },
+  {
+    "slug": "water-food",
+    "name": "Agua y alimentos",
+    "icon": "Droplets",
+    "items": [
+      {
+        "id": "wf-1",
+        "title": "1 galón de agua por persona al día (reserva para 3 días)",
+        "description": "Los CDC recomiendan 1 galón por persona al día para beber e higiene. Guárdela en recipientes aptos para alimentos, sin BPA, lejos del calor y la luz solar.",
+        "recommended": true
+      },
+      {
+        "id": "wf-2",
+        "title": "Pastillas potabilizadoras o filtro portátil",
+        "description": "Pastillas de yodo o cloro, o un filtro tipo LifeStraw, potabilizan agua de fuentes desconocidas. Es fundamental si el agua de la llave se contamina.",
+        "recommended": true
+      },
+      {
+        "id": "wf-3",
+        "title": "Recipientes de agua plegables",
+        "description": "Recipientes vacíos para llenar en una fuente segura tras la evacuación. Los bidones plegables de 5 a 10 litros se guardan planos cuando no se usan.",
+        "recommended": true
+      },
+      {
+        "id": "wf-4",
+        "title": "Reserva de alimentos no perecederos para 3 días",
+        "description": "Conservas, comidas liofilizadas o raciones tipo militar. Renueve sus existencias cada año; revise las fechas de caducidad cada trimestre.",
+        "recommended": true
+      },
+      {
+        "id": "wf-5",
+        "title": "Abrelatas manual",
+        "description": "Un abrelatas plegable P-38 o uno estándar de palanca. No dependa de abrelatas eléctricos durante un corte de luz.",
+        "recommended": true
+      },
+      {
+        "id": "wf-6",
+        "title": "Estufa de campamento portátil y cartuchos de combustible",
+        "description": "Una estufa de un quemador a propano o butano le permite calentar comida y hervir agua para potabilizarla. Guarde los cartuchos adicionales en un lugar ventilado.",
+        "recommended": false
+      },
+      {
+        "id": "wf-7",
+        "title": "Fórmula para bebé o productos dietéticos especiales",
+        "description": "Tenga suficiente para los miembros más vulnerables del hogar — bebés, personas mayores o quienes tengan restricciones alimentarias. Revise las fechas de caducidad cada trimestre.",
+        "recommended": false
+      },
+      {
+        "id": "wf-8",
+        "title": "Comida y tazón de agua para mascotas",
+        "description": "Una reserva de 3 días del alimento de su mascota en un recipiente sellado e impermeable. No olvide tazones plegables de comida y agua.",
+        "recommended": false
+      }
+    ]
+  },
+  {
+    "slug": "documents",
+    "name": "Documentos",
+    "icon": "FolderOpen",
+    "items": [
+      {
+        "id": "doc-1",
+        "title": "Copias de identificaciones oficiales con foto",
+        "description": "Licencia de conducir, identificación estatal o militar de cada miembro del hogar. Guarde fotocopias en una bolsa sellada e impermeable.",
+        "recommended": true
+      },
+      {
+        "id": "doc-2",
+        "title": "Pasaportes y actas de nacimiento",
+        "description": "Los originales son difíciles de reemplazar y se necesitan para acreditar la identidad ante programas de asistencia. Guárdelos en un recipiente impermeable e ignífugo en casa; lleve copias consigo.",
+        "recommended": true
+      },
+      {
+        "id": "doc-3",
+        "title": "Pólizas de seguro (hogar, salud, auto, vida)",
+        "description": "Números de póliza, datos de contacto de la aseguradora y detalles de cobertura de cada póliza. Fotografíe ambos lados de cada tarjeta de seguro.",
+        "recommended": true
+      },
+      {
+        "id": "doc-4",
+        "title": "Información de cuentas bancarias y financieras",
+        "description": "Números de cuenta, nombres de las instituciones y un registro de saldos recientes. Guárdelos de forma segura — considere cifrar las copias en la bóveda de la app.",
+        "recommended": true
+      },
+      {
+        "id": "doc-5",
+        "title": "Historial médico y lista de medicamentos",
+        "description": "Diagnósticos, medicamentos (nombre, dosis, frecuencia), alergias, tipo de sangre y datos de contacto del médico de cada miembro del hogar.",
+        "recommended": true
+      },
+      {
+        "id": "doc-6",
+        "title": "Escritura de la propiedad o contrato de arrendamiento",
+        "description": "La prueba de propiedad o de arrendamiento puede ser fundamental para FEMA y los programas locales de asistencia de emergencia tras un desastre.",
+        "recommended": false
+      },
+      {
+        "id": "doc-7",
+        "title": "Tarjetas del Seguro Social (solo copias)",
+        "description": "Guarde fotocopias en su mochila de emergencia. Conserve los originales en una caja fuerte ignífuga en casa — nunca lleve los originales salvo que sea indispensable.",
+        "recommended": true
+      },
+      {
+        "id": "doc-8",
+        "title": "Lista de contactos de emergencia en papel",
+        "description": "Nombres, direcciones y teléfonos de contactos fuera de la zona, médicos, vecinos y servicios locales de emergencia. El papel no necesita batería.",
+        "recommended": true
+      }
+    ]
+  },
+  {
+    "slug": "communication-plan",
+    "name": "Plan de comunicación",
+    "icon": "Radio",
+    "items": [
+      {
+        "id": "cp-1",
+        "title": "Designe un contacto fuera del estado que todos conozcan",
+        "description": "Las llamadas de larga distancia a menudo se completan cuando las líneas locales están saturadas. Elija una persona a la que todos los miembros del hogar llamen para reportarse.",
+        "recommended": true
+      },
+      {
+        "id": "cp-2",
+        "title": "Acuerden dos puntos de encuentro familiares",
+        "description": "Uno cerca de casa (p. ej., el árbol del jardín delantero) y otro más lejos (p. ej., una biblioteca a 1 milla) por si no pueden regresar a casa.",
+        "recommended": true
+      },
+      {
+        "id": "cp-3",
+        "title": "Radio meteorológica NOAA (a pilas o de manivela)",
+        "description": "Recibe alertas oficiales de emergencia — incluidas órdenes de refugio y de evacuación — incluso cuando las torres de telefonía están caídas.",
+        "recommended": true
+      },
+      {
+        "id": "cp-4",
+        "title": "Batería externa portátil (20.000 mAh o más)",
+        "description": "Capacidad suficiente para cargar un teléfono 4 o 5 veces. Recárguela cada mes; guárdela con un cable USB-C y uno Lightning.",
+        "recommended": true
+      },
+      {
+        "id": "cp-5",
+        "title": "Lista escrita de números de teléfono importantes",
+        "description": "Lo ideal es memorizarlos; una copia en papel es esencial. Incluya familiares, médicos, agentes de seguros y servicios locales de emergencia.",
+        "recommended": true
+      },
+      {
+        "id": "cp-6",
+        "title": "Regístrese en el sistema local de alertas de emergencia",
+        "description": "La mayoría de los condados tienen un sistema voluntario de mensajes o llamadas (p. ej., Nixle, AlertMedia). Registre cada teléfono de su hogar.",
+        "recommended": true
+      },
+      {
+        "id": "cp-7",
+        "title": "Practiquen un protocolo de solo mensajes de texto",
+        "description": "Las llamadas de voz fallan antes que los mensajes durante la congestión de la red. Acuerden con su hogar usar solo mensajes de texto hasta confirmar que todos estén a salvo.",
+        "recommended": false
+      }
+    ]
+  },
+  {
+    "slug": "home-safety",
+    "name": "Seguridad en el hogar",
+    "icon": "Home",
+    "items": [
+      {
+        "id": "hs-1",
+        "title": "Detectores de humo probados en los últimos 6 meses",
+        "description": "Pruebe cada detector cada mes pulsando el botón de prueba. Cambie las pilas cada año; reemplace el aparato cada 10 años.",
+        "recommended": true
+      },
+      {
+        "id": "hs-2",
+        "title": "Detector de monóxido de carbono instalado",
+        "description": "Exigido por ley en muchos estados. El CO es incoloro e inodoro — no detectará una fuga sin un detector dedicado. Coloque uno cerca de las zonas de dormir.",
+        "recommended": true
+      },
+      {
+        "id": "hs-3",
+        "title": "Extintor (Clase ABC, revisado en el último año)",
+        "description": "Tenga uno en cada piso y en la cocina. Sepa usarlo: jale, apunte, apriete y barra (técnica PASS, por sus siglas en inglés).",
+        "recommended": true
+      },
+      {
+        "id": "hs-4",
+        "title": "Sepa cómo cerrar la válvula de gas",
+        "description": "Localice la llave de paso principal y mantenga cerca, sujeta con una brida, una llave adecuada. Las fugas de gas tras los terremotos causan la mayoría de los incendios posteriores.",
+        "recommended": true
+      },
+      {
+        "id": "hs-5",
+        "title": "Sepa cómo cerrar la llave general del agua",
+        "description": "Una tubería rota puede inundar una casa en minutos. Localice la llave de paso y una herramienta de cierre antes de necesitarlas.",
+        "recommended": true
+      },
+      {
+        "id": "hs-6",
+        "title": "Muebles y electrodomésticos grandes sujetos a la pared",
+        "description": "Las estanterías, los calentadores de agua y los refrigeradores pueden volcarse en un terremoto y bloquear las salidas. Use correas de anclaje y soportes en L.",
+        "recommended": true
+      },
+      {
+        "id": "hs-7",
+        "title": "Dos rutas de salida identificadas en cada habitación",
+        "description": "Recorra cada ruta con todos los miembros del hogar. Practique el simulacro a oscuras al menos una vez al año.",
+        "recommended": true
+      },
+      {
+        "id": "hs-8",
+        "title": "Materiales peligrosos guardados de forma segura",
+        "description": "Líquidos inflamables (pintura, gasolina, propano) guardados en un espacio ventilado y cerrado con llave, lejos de fuentes de calor y zonas habitadas.",
+        "recommended": false
+      }
+    ]
+  }
+]

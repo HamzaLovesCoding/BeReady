@@ -18,5 +18,5 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function LibraryEntryPage({ params }: Props) {
   const entry = getLibraryEntry(params.slug);
   if (!entry) notFound();
-  return <LibraryDetail entry={entry} />;
+  return <LibraryDetail id={entry.id} />;
 }

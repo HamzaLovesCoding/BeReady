@@ -1,6 +1,7 @@
 import { DEMO_REGION } from "@/config/region";
 import { db } from "@/lib/db";
 import { log } from "@/lib/log";
+import type { Locale } from "@/stores/locale";
 
 // ── Places ─────────────────────────────────────────────────────────────────
 
@@ -78,12 +79,17 @@ export function haversineMeters(
   return 2 * EARTH_RADIUS_M * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
-/** US-friendly distance label: feet under ~1 mile, else miles. */
-export function formatDistance(meters: number): string {
+/** US-friendly distance label: feet under ~1 mile, else miles. Localized phrasing. */
+export function formatDistance(meters: number, locale: Locale = "en"): string {
+  const es = locale === "es";
   const feet = meters * 3.28084;
-  if (feet < 1000) return `${Math.round(feet / 10) * 10} ft away`;
+  if (feet < 1000) {
+    const ft = Math.round(feet / 10) * 10;
+    return es ? `a ${ft} pies` : `${ft} ft away`;
+  }
   const miles = meters / 1609.34;
-  return `${miles.toFixed(miles < 10 ? 1 : 0)} mi away`;
+  const mi = miles.toFixed(miles < 10 ? 1 : 0);
+  return es ? `a ${mi} millas` : `${mi} mi away`;
 }
 
 /**

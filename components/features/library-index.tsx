@@ -5,46 +5,50 @@ import Link from "next/link";
 import { AlertTriangle, ChevronRight, Search } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { LIBRARY_ENTRIES, type LibraryCategory } from "@/lib/library";
+import { type LibraryCategory } from "@/lib/library";
 import { LibraryIcon } from "@/components/features/library-icon";
 import { PageTransition } from "@/components/features/page-transition";
+import { useT } from "@/lib/i18n";
+import { useLibrary } from "@/lib/i18n-content";
 
 type Filter = "all" | LibraryCategory;
 
-const FILTERS: { value: Filter; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "firstaid", label: "First Aid" },
-  { value: "survival", label: "Survival" },
+const FILTERS: { value: Filter; labelKey: string }[] = [
+  { value: "all", labelKey: "library.filter.all" },
+  { value: "firstaid", labelKey: "library.cat.firstaid" },
+  { value: "survival", labelKey: "library.cat.survival" },
 ];
 
 export function LibraryIndex() {
+  const t = useT();
+  const entries = useLibrary();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return LIBRARY_ENTRIES.filter((entry) => {
+    return entries.filter((entry) => {
       const matchesCategory = filter === "all" || entry.category === filter;
       const matchesQuery = q === "" || entry.title.toLowerCase().includes(q);
       return matchesCategory && matchesQuery;
     });
-  }, [query, filter]);
+  }, [entries, query, filter]);
 
   return (
     <PageTransition className="mx-auto max-w-md space-y-4 px-5 pb-32 pt-8 sm:max-w-lg sm:pt-12">
       <header>
         <h1 className="text-4xl font-bold tracking-tight text-zinc-50">
-          First Aid &amp; Survival
+          {t("library.title")}
         </h1>
         <p className="mt-2 text-sm text-zinc-500">
-          Available offline · {LIBRARY_ENTRIES.length} guides
+          {t("library.availableOffline", { count: entries.length })}
         </p>
       </header>
 
       <div className="flex items-start gap-3 rounded-xl border border-amber-900/50 bg-amber-950/40 p-4">
         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" aria-hidden />
         <p className="text-sm text-amber-100">
-          Informational only — not a substitute for professional medical or emergency advice.
+          {t("library.disclaimer")}
         </p>
       </div>
 
@@ -58,15 +62,15 @@ export function LibraryIndex() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search guides…"
-          aria-label="Search guides by title"
+          placeholder={t("library.searchPlaceholder")}
+          aria-label={t("library.searchAria")}
           className="h-12 w-full rounded-xl border border-zinc-800 bg-zinc-900 pl-12 pr-4 text-base text-zinc-50 placeholder:text-zinc-500 focus-visible:border-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
         />
       </div>
 
       {/* Filter chips */}
-      <div className="flex gap-2" role="group" aria-label="Filter by category">
-        {FILTERS.map(({ value, label }) => {
+      <div className="flex gap-2" role="group" aria-label={t("library.filterAria")}>
+        {FILTERS.map(({ value, labelKey }) => {
           const active = filter === value;
           return (
             <button
@@ -81,7 +85,7 @@ export function LibraryIndex() {
                   : "bg-zinc-900 text-zinc-400 hover:bg-zinc-800",
               )}
             >
-              {label}
+              {t(labelKey)}
             </button>
           );
         })}
@@ -90,7 +94,7 @@ export function LibraryIndex() {
       {/* Results */}
       {results.length === 0 ? (
         <p className="py-12 text-center text-sm text-zinc-500">
-          No guides match “{query}”.
+          {t("library.noMatch", { query })}
         </p>
       ) : (
         <ul className="space-y-3">
