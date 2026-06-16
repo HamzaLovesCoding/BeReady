@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "leaflet/dist/leaflet.css";
 import "./globals.css";
 
+import { Analytics } from "@vercel/analytics/next";
 import { BottomNav } from "@/components/features/BottomNav";
 import { SOSButton } from "@/components/features/SOSButton";
 import { LocaleToggle } from "@/components/features/locale-toggle";
@@ -54,6 +55,7 @@ export default function RootLayout({
         <LocaleToggle />
         <BottomNav />
         <SOSButton />
+        <Analytics />
       </body>
     </html>
   );
